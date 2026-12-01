@@ -1,0 +1,1 @@
+@foreach ($segments as $segment)@if ($segment['term'])<abbr class="glossary-term" tabindex="0" title="{{ $segment['term']->definition }}">{{ $segment['text'] }}</abbr>@else{{ $segment['text'] }}@endif{{-- --}}@endforeach
