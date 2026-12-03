@@ -1,4 +1,4 @@
-# Guide de test — Data Forum en local
+# Guide de test : Data Forum en local
 
 ## 1. Démarrer
 
@@ -19,14 +19,20 @@ Mot de passe commun : **`password`**
 | `membre@dataforum.test` | Membre validé | Lecture, recherche, favoris, parcours, propositions |
 | `attente@dataforum.test` | Inscription en attente | Écran « compte en attente » ; à valider avec l'admin |
 
-Les 62 fiches, le glossaire et les parcours sont **publiés d'office** : c'est le contenu de référence.
+Les 333 fiches, les 4 projets, le glossaire et les parcours sont **publiés d'office** : c'est le contenu de référence.
 Seules les nouvelles propositions des membres passent par le comité.
 
 ## 3. Scénarios à dérouler
 
 ### A. Le parcours d'un membre (`membre@dataforum.test`)
 - [ ] L'espace membre affiche la recherche, les fiches récentes et les parcours.
-- [ ] **Fiches** : le catalogue liste les 62 fiches ; filtrer par catégorie fonctionne.
+- [ ] **Fiches** : le catalogue liste les 333 fiches ; filtrer par catégorie fonctionne.
+- [ ] Ouvrir une fiche au code « à tester » (ex. *Jointures SQL*, *GCN*, *Docker*) : le badge « Code non exécuté : à tester » et l’encadré d’avertissement s’affichent, aucune sortie n’est montrée ; les onglets SQL, Java ou Bash fonctionnent.
+- [ ] Ouvrir **Charger un fichier CSV** : la fiche lit `ventes_magasins.csv`, un lien permet de télécharger le fichier.
+- [ ] Ouvrir une fiche de visualisation (ex. *Histogrammes, densités et boîtes à moustaches*) : le graphique produit par le code s’affiche sous la sortie, en Python comme en R.
+- [ ] **Projets** : ouvrir *Prédire le prix des logements en Californie*. Basculer Python / R en haut de page (toutes les étapes changent), copier le code d’une étape, télécharger le script complet et le CSV, puis l’exécuter chez vous.
+- [ ] **Jeux de données** (depuis l’espace membre) : les 7 fichiers sont décrits et téléchargeables.
+- [ ] **Parcours** : lancer *Prévoir dans le temps* ou *Comparer des groupes* ; chaque parcours commence par le chargement du CSV et propose en bas le projet qui applique la démarche.
 - [ ] Ouvrir une fiche (ex. *ANOVA*) : basculer **Python / R**, lire les explications liées aux lignes, copier le code, imprimer.
 - [ ] Rechercher `xgbost` (faute volontaire) : « Vouliez-vous dire XGBoost ? » apparaît.
 - [ ] Rechercher `RF` ou `ACP` : les synonymes sont compris.
@@ -53,7 +59,7 @@ Seules les nouvelles propositions des membres passent par le comité.
 - [ ] En comité : **Comité → Signalements**, traiter avec une note.
 
 ### D. Administration (`admin@dataforum.test`, puis `/admin`)
-- [ ] **Tableau de bord** : bloc « À traiter » (inscriptions, variantes, nouvelles fiches, signalements — chaque carte est cliquable), bloc « Utilisation du site » (comptes, comité, fiches, catégories, consultations, favoris).
+- [ ] **Tableau de bord** : bloc « À traiter » (inscriptions, variantes, nouvelles fiches, signalements : chaque carte est cliquable), bloc « Utilisation du site » (comptes, comité, fiches, catégories, consultations, favoris).
 - [ ] Graphiques : fiches par catégorie (menu : objectif / étape / outil / domaine), activité par semaine, comptes (état / profil / rôle), contributions et signalements ; tableaux des fiches les plus consultées et des dernières décisions.
 - [ ] **Cloche** en haut à droite : notifications de nouvelle inscription, nouvelle variante ou fiche proposée, erreur signalée. Faites une action en membre (proposition, signalement) : la notification arrive en moins de 30 secondes.
 - [ ] Menu **Propositions à relire** (avec compteur) et **Retour au site**.

@@ -41,12 +41,12 @@ class StarterFicheReviewTest extends TestCase
 
         $this->get(route('committee.fiches.index', ['q' => 'Random']))
             ->assertOk()
-            ->assertSee('Random Forest — forêt aléatoire')
+            ->assertSee('Random Forest (forêt aléatoire)')
             ->assertDontSee('Régression linéaire simple');
 
         $this->get(route('fiches.show', $this->starterFiche()))
             ->assertOk()
-            ->assertSee('Brouillon — revue à effectuer');
+            ->assertSee('Brouillon, revue à effectuer');
 
         $this->get(route('committee.fiches.show', $this->starterFiche()))
             ->assertOk()
@@ -89,7 +89,7 @@ class StarterFicheReviewTest extends TestCase
         $revision = $fiche->revisions()->firstOrFail();
         $this->assertSame('modifiee', $revision->decision);
         $this->assertSame('Contenu modifié', $revision->decision_label);
-        $this->assertSame('Random Forest — forêt aléatoire', $revision->content_snapshot['title']);
+        $this->assertSame('Random Forest (forêt aléatoire)', $revision->content_snapshot['title']);
         $this->assertSame($originalCode, $revision->content_snapshot['variants'][0]['code']);
     }
 

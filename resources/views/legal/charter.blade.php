@@ -1,6 +1,6 @@
 @extends('legal.layout')
 
-@section('title', 'Charte des contributeurs — Data Forum')
+@section('title', 'Charte des contributeurs | Data Forum')
 @section('description', 'Les règles à respecter pour proposer une fiche ou une variante sur Data Forum.')
 @section('legal-title', 'Charte des contributeurs')
 

@@ -24,6 +24,8 @@ import {
     Printer,
     Target,
     LayoutDashboard,
+    Download,
+    FolderKanban,
 } from 'lucide';
 
 const icons = {
@@ -51,6 +53,8 @@ const icons = {
     Printer,
     Target,
     LayoutDashboard,
+    Download,
+    FolderKanban,
 };
 
 const renderIcons = () => createIcons({ icons });
@@ -179,9 +183,10 @@ const renderSearchSuggestions = (fiches, resultsUrl, groups = {}) => {
 
     const parcours = groups.parcours ?? [];
     const glossaryTerms = groups.glossaire ?? [];
+    const projets = groups.projets ?? [];
 
-    if (fiches.length === 0 && parcours.length === 0 && glossaryTerms.length === 0) {
-        searchStatus.textContent = 'Aucune fiche, parcours ou définition ne correspond à cette recherche.';
+    if (fiches.length === 0 && parcours.length === 0 && glossaryTerms.length === 0 && projets.length === 0) {
+        searchStatus.textContent = 'Aucune fiche, parcours, projet ou définition ne correspond à cette recherche.';
         return;
     }
 
@@ -225,6 +230,7 @@ const renderSearchSuggestions = (fiches, resultsUrl, groups = {}) => {
 
     appendGroup('Fiches', fiches, true);
     appendGroup('Parcours', parcours);
+    appendGroup('Projets complets', projets);
     appendGroup('Glossaire', glossaryTerms);
 
     const allResults = document.createElement('a');
@@ -305,11 +311,21 @@ document.addEventListener('keydown', (event) => {
 const KEYWORDS = {
     python: new Set(["False", "None", "True", "and", "as", "assert", "break", "class", "continue", "def", "del", "elif", "else", "except", "finally", "for", "from", "global", "if", "import", "in", "is", "lambda", "not", "or", "pass", "raise", "return", "try", "while", "with", "yield"]),
     r: new Set(["if", "else", "for", "while", "repeat", "function", "return", "next", "break", "in", "TRUE", "FALSE", "NULL", "NA", "NaN", "Inf", "library", "require"]),
+    // SQL : comparaison en majuscules, les mots-clés s'écrivent dans les deux casses.
+    sql: new Set(["SELECT", "FROM", "WHERE", "AND", "OR", "NOT", "IN", "IS", "NULL", "AS", "ON", "JOIN", "INNER", "LEFT", "RIGHT", "FULL", "OUTER", "CROSS", "GROUP", "BY", "ORDER", "HAVING", "LIMIT", "OFFSET", "DISTINCT", "INSERT", "INTO", "VALUES", "UPDATE", "SET", "DELETE", "CREATE", "TABLE", "VIEW", "INDEX", "PRIMARY", "KEY", "FOREIGN", "REFERENCES", "WITH", "OVER", "PARTITION", "UNION", "ALL", "CASE", "WHEN", "THEN", "ELSE", "END", "ASC", "DESC", "BETWEEN", "LIKE", "EXISTS", "EXPLAIN", "ANALYZE", "BEGIN", "COMMIT", "ROLLBACK", "GRANT", "REVOKE", "MATERIALIZED", "TRIGGER", "FUNCTION", "RETURNS", "DEFAULT", "UNIQUE", "CHECK", "CONSTRAINT", "ALTER", "DROP"]),
+    java: new Set(["public", "private", "protected", "class", "interface", "extends", "implements", "static", "final", "void", "new", "return", "if", "else", "for", "while", "do", "switch", "case", "break", "continue", "try", "catch", "finally", "throw", "throws", "import", "package", "this", "super", "null", "true", "false", "int", "long", "double", "float", "boolean", "char", "String", "var", "record", "enum", "abstract"]),
+    bash: new Set(["if", "then", "else", "elif", "fi", "for", "in", "do", "done", "while", "case", "esac", "function", "return", "export", "echo", "cd", "ls", "mkdir", "git", "pip", "conda", "docker", "python", "Rscript", "sudo", "cat", "grep"]),
+    dockerfile: new Set(["FROM", "RUN", "COPY", "ADD", "WORKDIR", "CMD", "ENTRYPOINT", "ENV", "EXPOSE", "ARG", "LABEL", "USER", "VOLUME"]),
 };
 const TOKEN_PATTERNS = {
     python: /(#.*$)|("(?:[^"\\]|\\.)*"?|'(?:[^'\\]|\\.)*'?)|(\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)/g,
     r: /(#.*$)|("(?:[^"\\]|\\.)*"?|'(?:[^'\\]|\\.)*'?)|(\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?L?\b)|([A-Za-z.][A-Za-z0-9._]*)/g,
+    sql: /(--.*$)|('(?:[^'\\]|\\.)*'?)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)/g,
+    java: /(\/\/.*$)|("(?:[^"\\]|\\.)*"?|'(?:[^'\\]|\\.)*'?)|(\b\d+(?:\.\d+)?[LlFfDd]?\b)|([A-Za-z_][A-Za-z0-9_]*)/g,
+    bash: /(#.*$)|("(?:[^"\\]|\\.)*"?|'[^']*'?)|(\b\d+\b)|([A-Za-z_][A-Za-z0-9_-]*)/g,
+    dockerfile: /(#.*$)|("(?:[^"\\]|\\.)*"?)|(\b\d+\b)|([A-Za-z_][A-Za-z0-9_]*)/g,
 };
+const isKeyword = (keywords, language, identifier) => keywords.has(language === "sql" ? identifier.toUpperCase() : identifier);
 
 const highlightLine = (text, language, parameterHelp) => {
     const pattern = TOKEN_PATTERNS[language] ?? TOKEN_PATTERNS.python;
@@ -341,7 +357,7 @@ const highlightLine = (text, language, parameterHelp) => {
             tooltip.title = parameterHelp[identifier];
             tooltip.setAttribute("aria-label", `${token} : ${parameterHelp[identifier]}`);
             fragment.append(tooltip);
-        } else if (identifier && keywords.has(identifier)) {
+        } else if (identifier && isKeyword(keywords, language, identifier)) {
             fragment.append(span("code-keyword", token));
         } else if (identifier && /^\s*\(/.test(text.slice(match.index + token.length))) {
             fragment.append(span("code-function", token));
@@ -355,10 +371,10 @@ const highlightLine = (text, language, parameterHelp) => {
     return fragment;
 };
 
-document.querySelectorAll("[data-parameter-help]").forEach((codeBlock) => {
+document.querySelectorAll(".code-block[data-language]").forEach((codeBlock) => {
     let parameterHelp = {};
     try {
-        parameterHelp = JSON.parse(codeBlock.dataset.parameterHelp) ?? {};
+        parameterHelp = JSON.parse(codeBlock.dataset.parameterHelp ?? "{}") ?? {};
     } catch (error) {
         console.warn("Aide des paramètres illisible.", error);
     }
@@ -411,6 +427,38 @@ const copyCode = async (withoutComments) => {
     }
 };
 
+// Projets : un bouton de copie par bloc de code.
+document.querySelectorAll('[data-copy-block]').forEach((button) => {
+    button.addEventListener('click', async () => {
+        const container = button.closest('.project-code');
+        const status = container?.querySelector('[data-copy-block-status]');
+        const lines = [...(container?.querySelectorAll('[data-raw-line]') ?? [])].map((line) => line.dataset.rawLine);
+        try {
+            if (!navigator.clipboard?.writeText) throw new Error('Clipboard API indisponible');
+            await navigator.clipboard.writeText(lines.join('\n'));
+            if (status) status.textContent = 'Code copié.';
+        } catch (error) {
+            if (status) status.textContent = 'La copie automatique est indisponible dans ce navigateur.';
+        }
+    });
+});
+
+// Projets : bascule Python / R pour toutes les étapes à la fois.
+const projectPage = document.querySelector('[data-project]');
+if (projectPage) {
+    const switches = [...projectPage.querySelectorAll('[data-project-language-switch]')];
+    const applyLanguage = (language) => {
+        projectPage.dataset.projectLanguage = language;
+        switches.forEach((item) => item.setAttribute('aria-pressed', String(item.dataset.projectLanguageSwitch === language)));
+        try { localStorage.setItem('dataforum-project-language', language); } catch (error) { /* stockage indisponible */ }
+    };
+    try {
+        const saved = localStorage.getItem('dataforum-project-language');
+        if (saved === 'python' || saved === 'r') applyLanguage(saved);
+    } catch (error) { /* stockage indisponible */ }
+    switches.forEach((item) => item.addEventListener('click', () => applyLanguage(item.dataset.projectLanguageSwitch)));
+}
+
 document.querySelector('[data-copy-code]')?.addEventListener('click', () => copyCode(false));
 document.querySelector('[data-copy-code-without-comments]')?.addEventListener('click', () => copyCode(true));
 
@@ -449,7 +497,7 @@ if (contributionForm) {
                     : matchingInputs.length > 0 && matchingInputs.every(isComplete);
 
             item.classList.toggle('is-complete', complete);
-            item.setAttribute('aria-label', `${item.textContent.trim()}${complete ? ' — terminé' : ' — à compléter'}`);
+            item.setAttribute('aria-label', `${item.textContent.trim()}${complete ? ', terminé' : ', à compléter'}`);
         });
     };
 

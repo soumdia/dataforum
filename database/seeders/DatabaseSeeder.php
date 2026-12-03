@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
         $this->call(GlossarySeeder::class);
         $this->call(SearchSynonymsSeeder::class);
         $this->call(ParcoursSeeder::class);
+        $this->call(ProjetsSeeder::class);
 
         $configuredAdmin = config('dataforum.initial_admin');
         $isLocalEnvironment = app()->environment(['local', 'testing']);

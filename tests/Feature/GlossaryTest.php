@@ -31,7 +31,7 @@ class GlossaryTest extends TestCase
             ->assertOk()
             ->assertSee('Forêt aléatoire')
             ->assertSee('Aucune fiche publiée')
-            ->assertDontSee('Random Forest — forêt aléatoire');
+            ->assertDontSee('Random Forest (forêt aléatoire)');
 
         Fiche::query()->where('slug', 'random-forest')->update([
             'status' => 'publie',
@@ -40,7 +40,7 @@ class GlossaryTest extends TestCase
 
         $this->get(route('glossary.show', $term))
             ->assertOk()
-            ->assertSee('Random Forest — forêt aléatoire');
+            ->assertSee('Random Forest (forêt aléatoire)');
     }
 
     public function test_glossary_search_matches_accents_and_synonyms(): void

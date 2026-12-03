@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Fiche;
 use App\Models\Parcours;
+use App\Models\Projet;
 use App\Models\Taxonomy;
 use App\Models\Variante;
 use App\Services\FicheSearchService;
@@ -46,6 +47,7 @@ class SearchController extends Controller
         $fiches = $searchService->search($query, $filters);
         $glossaryTerms = $glossarySearch->search($query, 8);
         $parcours = $this->searchParcours($query);
+        $projets = $this->searchProjets($query);
         $didYouMean = [];
         $relatedFiches = collect();
 
@@ -65,6 +67,7 @@ class SearchController extends Controller
             'fiches' => $fiches,
             'glossaryTerms' => $glossaryTerms,
             'parcours' => $parcours,
+            'projets' => $projets,
             'libraries' => $libraries,
             'steps' => $steps,
             'objectives' => $objectives,
@@ -84,10 +87,16 @@ class SearchController extends Controller
         $fiches = $searchService->search($validated['q'], [], 6);
         $glossaryTerms = $glossarySearch->search($validated['q'], 4);
         $parcours = $this->searchParcours($validated['q'], 4);
+        $projets = $this->searchProjets($validated['q'], 3);
 
         return response()->json([
             'fiches' => $fiches->map(fn (Fiche $fiche): array => $this->present($fiche))->all(),
             'groups' => [
+                'projets' => $projets->map(fn (Projet $projet): array => [
+                    'title' => $projet->title,
+                    'summary' => $projet->summary,
+                    'url' => route('projets.show', $projet),
+                ])->all(),
                 'parcours' => $parcours->map(fn (Parcours $parcours): array => [
                     'title' => $parcours->title,
                     'summary' => $parcours->summary,
@@ -101,6 +110,25 @@ class SearchController extends Controller
             ],
             'results_url' => route('search.index', ['q' => $validated['q']]),
         ]);
+    }
+
+    private function searchProjets(string $query, int $limit = 6): Collection
+    {
+        $normalizedQuery = $this->normalize($query);
+
+        if (mb_strlen($normalizedQuery) < 2) {
+            return collect();
+        }
+
+        return Projet::query()
+            ->orderBy('position')
+            ->get()
+            ->filter(fn (Projet $projet): bool => str_contains(
+                $this->normalize($projet->title.' '.$projet->summary.' '.$projet->dataset.' '.implode(' ', $projet->skills ?? [])),
+                $normalizedQuery,
+            ))
+            ->take($limit)
+            ->values();
     }
 
     private function searchParcours(string $query, int $limit = 8): Collection

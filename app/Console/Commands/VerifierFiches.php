@@ -2,13 +2,15 @@
 
 namespace App\Console\Commands;
 
+use App\Support\CodeRunner;
+use Database\Seeders\FichesSeeder;
 use Illuminate\Console\Command;
 use Illuminate\Support\Str;
-use Symfony\Component\Process\Process;
 
 /**
  * Exécute le code de chaque variante des fichiers de fiches et compare
  * la sortie obtenue à la sortie enregistrée (sample_output).
+ * Les graphiques produits par le code sont copiés dans public/figures/fiches.
  */
 class VerifierFiches extends Command
 {
@@ -19,15 +21,10 @@ class VerifierFiches extends Command
         {--timeout=300 : Durée maximale par variante, en secondes}
         {--afficher : Afficher la sortie complète obtenue}';
 
-    protected $description = 'Exécute le code Python et R des fiches et vérifie qu’il produit la sortie annoncée.';
+    protected $description = 'Exécute le code Python et R des fiches, vérifie la sortie annoncée et régénère les graphiques.';
 
     public function handle(): int
     {
-        $interpreters = [
-            'python' => config('dataforum.interpreters.python'),
-            'r' => config('dataforum.interpreters.r'),
-        ];
-
         $files = glob(database_path('seeders/fiches/*.php')) ?: [];
         sort($files);
         if ($lot = $this->option('lot')) {
@@ -36,12 +33,8 @@ class VerifierFiches extends Command
 
         $slugs = $this->argument('slugs');
         $language = $this->option('langage');
-        $workDir = storage_path('framework/testing/verification-fiches');
-        if (! is_dir($workDir)) {
-            mkdir($workDir, 0775, true);
-        }
-
-        $results = ['ok' => 0, 'ecart' => 0, 'erreur' => 0, 'ignore' => 0];
+        $runner = CodeRunner::forDirectory('verification-fiches');
+        $results = ['ok' => 0, 'ecart' => 0, 'erreur' => 0, 'non_executee' => 0];
 
         foreach ($files as $file) {
             $batch = require $file;
@@ -57,45 +50,51 @@ class VerifierFiches extends Command
                     }
 
                     $label = "{$fiche['slug']} / {$variant['slug']}";
-                    $binary = $interpreters[$variant['language']] ?? null;
 
-                    if (! $binary) {
-                        $this->warn("IGNORÉ  {$label} : aucun interpréteur pour « {$variant['language']} ».");
-                        $results['ignore']++;
+                    // Code rédigé sans exécution (outils absents de la machine de vérification).
+                    if (($variant['executed'] ?? true) === false) {
+                        $results['non_executee']++;
+                        $this->line("NON EXÉCUTÉE  {$label}");
 
                         continue;
                     }
 
-                    $extension = $variant['language'] === 'python' ? 'py' : 'R';
-                    $script = $workDir.DIRECTORY_SEPARATOR.Str::slug($label).'.'.$extension;
-                    file_put_contents($script, $variant['code']);
+                    if (isset($variant['figure'])) {
+                        $runner->forget($variant['figure']);
+                    }
 
-                    $command = $variant['language'] === 'python'
-                        ? [$binary, '-X', 'utf8', '-I', $script]
-                        : [$binary, '--vanilla', $script];
+                    $run = $runner->run($variant['language'], $variant['code'], Str::slug($label), (float) $this->option('timeout'));
 
-                    $process = new Process($command, $workDir, [
-                        'PYTHONIOENCODING' => 'utf-8',
-                        'PYTHONHASHSEED' => '0',
-                        'OMP_NUM_THREADS' => '1',
-                        'LANG' => 'fr_FR.UTF-8',
-                    ], null, (float) $this->option('timeout'));
-                    $process->run();
-
-                    $actual = $this->normalize($process->getOutput());
-                    $expected = $this->normalize($variant['sample_output']);
-
-                    if (! $process->isSuccessful()) {
+                    if (! $run['successful']) {
                         $results['erreur']++;
-                        $this->error("ERREUR  {$label} (code {$process->getExitCode()})");
-                        $this->line(Str::limit(trim($process->getErrorOutput()), 1500));
+                        $this->error("ERREUR  {$label} (code {$run['exit_code']})");
+                        $this->line(Str::limit(trim($run['error']), 1500));
 
                         continue;
                     }
+
+                    if (isset($variant['figure'])) {
+                        if (empty($variant['figure_alt'])) {
+                            $results['erreur']++;
+                            $this->error("ERREUR  {$label} : « figure_alt » manquant (texte alternatif du graphique).");
+
+                            continue;
+                        }
+
+                        if (! $runner->collect($variant['figure'], FichesSeeder::figurePath($fiche['slug'], $variant['slug']))) {
+                            $results['erreur']++;
+                            $this->error("ERREUR  {$label} : le graphique « {$variant['figure']} » n’a pas été produit.");
+
+                            continue;
+                        }
+                    }
+
+                    $actual = CodeRunner::normalize($run['output']);
+                    $expected = CodeRunner::normalize($variant['sample_output']);
 
                     if ($actual === $expected) {
                         $results['ok']++;
-                        $this->info("OK      {$label}");
+                        $this->info("OK      {$label}".(isset($variant['figure']) ? ' (graphique mis à jour)' : ''));
                     } else {
                         $results['ecart']++;
                         $this->warn("ÉCART   {$label}");
@@ -111,19 +110,11 @@ class VerifierFiches extends Command
 
         $this->newLine();
         $this->line(sprintf(
-            '%d conforme(s), %d écart(s), %d erreur(s), %d ignorée(s).',
-            $results['ok'], $results['ecart'], $results['erreur'], $results['ignore'],
+            '%d conforme(s), %d écart(s), %d erreur(s), %d non exécutée(s) (code à tester).',
+            $results['ok'], $results['ecart'], $results['erreur'], $results['non_executee'],
         ));
 
         return $results['ecart'] + $results['erreur'] === 0 ? self::SUCCESS : self::FAILURE;
-    }
-
-    private function normalize(string $output): string
-    {
-        $output = str_replace(["\r\n", "\r"], "\n", $output);
-        $lines = array_map('rtrim', explode("\n", $output));
-
-        return trim(implode("\n", $lines), "\n");
     }
 
     private function showDiff(string $expected, string $actual): void

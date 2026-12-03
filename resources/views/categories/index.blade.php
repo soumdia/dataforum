@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Explorer par catégorie — Data Forum')
+@section('title', 'Explorer par catégorie | Data Forum')
 @section('description', 'Trouvez une fiche par objectif, par étape du projet ou par outil.')
 
 @section('content')

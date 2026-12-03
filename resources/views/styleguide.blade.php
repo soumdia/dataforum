@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Styleguide — Data Forum')
+@section('title', 'Styleguide | Data Forum')
 @section('content')
     <div class="container">
         <header class="page-heading">
@@ -40,7 +40,7 @@
             <p>Space Grotesk pour les titres, Inter pour la lecture et JetBrains Mono pour le code et les repères.</p>
             <div class="component-card">
                 <h1 class="style-title-demo">Un titre de page</h1>
-                <p>Texte courant — une explication claire, avec une interligne confortable.</p>
+                <p>Texte courant : une explication claire, avec une interligne confortable.</p>
                 <p class="mono-label">ÉTIQUETTE · python 3.12 · scikit-learn 1.5</p>
                 <pre class="demo-code"><code><span class="code-comment"># Commentaire en français, contrasté</span>
 model.<span class="code-function">fit</span>(X_train, y_train)</code></pre>

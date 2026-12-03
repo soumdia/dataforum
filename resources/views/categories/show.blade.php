@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $taxonomy->name . ' — Data Forum')
+@section('title', $taxonomy->name . ' | Data Forum')
 @section('description', 'Toutes les fiches de la catégorie ' . $taxonomy->name . '.')
 
 @section('content')

@@ -1,6 +1,6 @@
 @extends('legal.layout')
 
-@section('title', 'Conditions d’utilisation — Data Forum')
+@section('title', 'Conditions d’utilisation | Data Forum')
 @section('description', 'Les règles d’accès et d’utilisation de Data Forum.')
 @section('legal-title', 'Conditions d’utilisation')
 

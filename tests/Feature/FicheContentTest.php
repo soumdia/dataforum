@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Fiche;
 use App\Models\FicheLink;
 use App\Models\User;
+use App\Models\Variante;
 use Database\Seeders\FichesSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -39,16 +40,31 @@ class FicheContentTest extends TestCase
             $this->assertNotEmpty($fiche->when_to_use);
             $this->assertNotEmpty($fiche->when_to_avoid);
             $this->assertNotEmpty($fiche->common_errors);
-            $this->assertCount(2, $fiche->variants);
             $this->assertNotEmpty($fiche->taxonomies);
-            $this->assertEqualsCanonicalizing(['python', 'r'], $fiche->variants->pluck('language')->all());
+            $this->assertSame($fiche->variants->every(fn ($variant) => $variant->executed), $fiche->code_executed, $fiche->slug);
+
+            if ($fiche->code_executed) {
+                // Code exécuté : une variante Python et une variante R, avec leur sortie réelle.
+                $this->assertCount(2, $fiche->variants, $fiche->slug);
+                $this->assertEqualsCanonicalizing(['python', 'r'], $fiche->variants->pluck('language')->all(), $fiche->slug);
+            } else {
+                // Code à tester : 1 à 3 variantes dans des langages connus, sans sortie présentée comme réelle.
+                $this->assertGreaterThanOrEqual(1, $fiche->variants->count(), $fiche->slug);
+                $this->assertLessThanOrEqual(3, $fiche->variants->count(), $fiche->slug);
+            }
 
             foreach ($fiche->variants as $variant) {
-                $this->assertNotEmpty($variant->code);
-                $this->assertNotEmpty($variant->sample_output);
-                $this->assertNotEmpty($variant->tested_versions);
-                $this->assertNotEmpty($variant->explanations);
-                $this->assertNotEmpty($variant->parameters);
+                $this->assertArrayHasKey($variant->language, Variante::LANGUAGES, $fiche->slug);
+                $this->assertNotEmpty($variant->code, $fiche->slug);
+                $this->assertNotEmpty($variant->explanations, $fiche->slug);
+                if ($variant->executed) {
+                    $this->assertNotEmpty($variant->sample_output, $fiche->slug);
+                    $this->assertNotEmpty($variant->tested_versions, $fiche->slug);
+                    $this->assertNotEmpty($variant->parameters, $fiche->slug);
+                } else {
+                    $this->assertEmpty($variant->sample_output, "Sortie inventée interdite : {$fiche->slug}");
+                    $this->assertEmpty($variant->tested_versions, "Version « testée » interdite : {$fiche->slug}");
+                }
 
                 $lineCount = substr_count($variant->code, "\n") + 1;
                 foreach ($variant->explanations as $explanation) {
@@ -78,7 +94,7 @@ class FicheContentTest extends TestCase
         $this->actingAs($admin)
             ->get(route('fiches.show', $fiche))
             ->assertOk()
-            ->assertSee('Brouillon — revue à effectuer')
+            ->assertSee('Brouillon, revue à effectuer')
             ->assertSee('RandomForestClassifier')
             ->assertSee('Copier sans commentaires');
     }

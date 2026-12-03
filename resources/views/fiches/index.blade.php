@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Fiches de data science — Data Forum')
+@section('title', 'Fiches de data science | Data Forum')
 @section('description', 'Des fiches de data science expliquées en français, avec des exemples en Python et en R.')
 
 @section('content')

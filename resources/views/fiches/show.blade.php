@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $fiche->title . ' — Data Forum')
+@section('title', $fiche->title . ' | Data Forum')
 @section('description', $fiche->summary)
 
 @section('content')
@@ -19,10 +19,12 @@
             <p class="fiche-summary">{{ $fiche->summary }}</p>
             <div class="fiche-badges">
                 <x-ui.badge variant="secondary">{{ $fiche->level_label }}</x-ui.badge>
-                @if ($fiche->reviewed_at)
+                @if (! $fiche->code_executed)
+                    <x-ui.badge variant="warning">Code non exécuté : à tester</x-ui.badge>
+                @elseif ($fiche->reviewed_at)
                     <x-ui.badge variant="success">Vérifiée le {{ $fiche->reviewed_at->format('d/m/Y') }}</x-ui.badge>
                 @elseif (auth()->user()->can('review-submissions'))
-                    <x-ui.badge variant="warning">Brouillon — revue à effectuer</x-ui.badge>
+                    <x-ui.badge variant="warning">Brouillon, revue à effectuer</x-ui.badge>
                 @endif
                 @foreach ($fiche->taxonomies as $taxonomy)
                     <x-ui.badge variant="secondary">{{ $taxonomy->name }}</x-ui.badge>
@@ -118,13 +120,22 @@
                             @method('PATCH')
                             <div class="variant-tabs" role="group" aria-label="Langage préféré">
                                 @foreach ($languageTabs as $availableVariant)
-                                    <button
-                                        class="variant-tab {{ $variant?->language === $availableVariant->language ? 'is-active' : '' }}"
-                                        type="submit"
-                                        name="preferred_language"
-                                        value="{{ $availableVariant->language }}"
-                                        aria-pressed="{{ $variant?->language === $availableVariant->language ? 'true' : 'false' }}"
-                                    >{{ $availableVariant->language === 'r' ? 'R' : 'Python' }}</button>
+                                    @if (in_array($availableVariant->language, \App\Models\Variante::PREFERENCE_LANGUAGES, true))
+                                        <button
+                                            class="variant-tab {{ $variant?->language === $availableVariant->language ? 'is-active' : '' }}"
+                                            type="submit"
+                                            name="preferred_language"
+                                            value="{{ $availableVariant->language }}"
+                                            aria-pressed="{{ $variant?->language === $availableVariant->language ? 'true' : 'false' }}"
+                                        >{{ $availableVariant->language_label }}</button>
+                                    @else
+                                        {{-- SQL, Java, Bash… : pas de préférence enregistrée, simple lien vers la variante. --}}
+                                        <a
+                                            class="variant-tab {{ $variant?->language === $availableVariant->language ? 'is-active' : '' }}"
+                                            href="{{ route('fiches.show', ['fiche' => $fiche, 'variante' => $availableVariant->slug]) }}#code"
+                                            @if ($variant?->language === $availableVariant->language) aria-current="true" @endif
+                                        >{{ $availableVariant->language_label }}</a>
+                                    @endif
                                 @endforeach
                             </div>
                             <div class="explanation-level">
@@ -147,8 +158,8 @@
                         </form>
 
                         @if ($languageVariants->count() > 1)
-                            <nav class="variant-choices" aria-label="Variantes {{ $variant->language === 'r' ? 'R' : 'Python' }}">
-                                <span>{{ $languageVariants->count() }} variantes {{ $variant->language === 'r' ? 'R' : 'Python' }}</span>
+                            <nav class="variant-choices" aria-label="Variantes {{ $variant->language_label }}">
+                                <span>{{ $languageVariants->count() }} variantes {{ $variant->language_label }}</span>
                                 <ul>
                                     @foreach ($languageVariants as $choice)
                                         @php
@@ -168,7 +179,7 @@
 
                         @if ($variant)
                             <div class="variant-meta">
-                                <span>{{ strtoupper($variant->language) }}</span>
+                                <span>{{ $variant->language_label }}</span>
                                 @foreach ($variant->libraries as $library)
                                     <span>{{ $library }}</span>
                                 @endforeach
@@ -180,13 +191,28 @@
                                 @endif
                             </div>
 
+                            @unless ($variant->executed)
+                                <p class="untested-notice" role="note">
+                                    <i data-lucide="alert-triangle" aria-hidden="true"></i>
+                                    <span><strong>Code non exécuté par Data Forum.</strong> Il est écrit pour les versions indiquées et chaque ligne est expliquée, mais l’équipe ne l’a pas encore lancé : il peut demander de légers ajustements selon votre installation. Testez-le, et signalez une erreur en bas de la fiche si besoin.</span>
+                                </p>
+                            @endunless
+
+                            @foreach (\App\Support\Datasets::usedIn($variant->code) as $dataset)
+                                <p class="dataset-download">
+                                    <i data-lucide="database" aria-hidden="true"></i>
+                                    <span>Ce code lit le fichier <code>{{ $dataset['file'] }}</code> ({{ $dataset['title'] }}, {{ $dataset['size'] }}). Placez-le dans le même dossier que votre script.</span>
+                                    <a href="{{ $dataset['url'] }}" download>Télécharger le CSV</a>
+                                </p>
+                            @endforeach
+
                             <div class="code-actions">
                                 <button class="button button-secondary" type="button" data-copy-code>Copier le code</button>
                                 <button class="button button-secondary" type="button" data-copy-code-without-comments>Copier sans commentaires</button>
                                 <span class="copy-status" data-copy-status role="status" aria-live="polite"></span>
                             </div>
                             <div class="code-explanation-layout">
-                                <div class="code-panel" tabindex="0" role="region" aria-label="Code {{ $variant->language === 'r' ? 'R' : 'Python' }}, défilable au clavier">
+                                <div class="code-panel" tabindex="0" role="region" aria-label="Code {{ $variant->language_label }}, défilable au clavier">
                                     <pre class="code-block" data-language="{{ $variant->language }}" data-parameter-help='@json($variant->parameters->mapWithKeys(fn ($parameter) => [$parameter->name => $parameter->role]))'><code>@foreach (explode("\n", $variant->code) as $lineIndex => $line)<span class="code-line" data-code-line="{{ $lineIndex + 1 }}"><span class="line-number" aria-hidden="true">{{ $lineIndex + 1 }}</span><span class="code-text" data-raw-line="{{ $line }}">{{ $line === '' ? ' ' : $line }}</span></span>@endforeach</code></pre>
                                 </div>
 
@@ -253,11 +279,17 @@
                         <h2>Lire les résultats</h2>
                     </div>
                     <p class="prose-copy"><x-glossary-text :text="$fiche->result_reading" :terms="$fiche->glossaryTerms" /></p>
-                    @if ($variant?->sample_output)
+                    @if ($variant?->sample_output && $variant->executed)
                         <div class="sample-output">
                             <h3>Sortie observée · {{ implode(' · ', $variant->tested_versions ?? []) }}</h3>
-                            <pre><code>{{ $variant->sample_output }}</code></pre>
+                            <pre tabindex="0" aria-label="Sortie du code, défilable au clavier"><code>{{ $variant->sample_output }}</code></pre>
                         </div>
+                    @endif
+                    @if ($variant?->figure_path && is_file(public_path($variant->figure_path)))
+                        <figure class="code-figure">
+                            <img src="{{ asset($variant->figure_path) }}?v={{ filemtime(public_path($variant->figure_path)) }}" alt="{{ $variant->figure_alt }}" loading="lazy" decoding="async">
+                            <figcaption>Graphique produit par le code {{ $variant->language_label }} ci-dessus.</figcaption>
+                        </figure>
                     @endif
                     @if ($fiche->report_sentence)
                         <blockquote class="report-example">

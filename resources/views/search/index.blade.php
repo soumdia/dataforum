@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Recherche — Data Forum')
+@section('title', 'Recherche | Data Forum')
 @section('description', 'Rechercher des fiches de data science par méthode, outil, étape ou niveau.')
 
 @section('content')
@@ -71,7 +71,7 @@
             <button class="button button-primary" type="submit">Rechercher</button>
         </form>
 
-        @php($hasResults = $fiches->isNotEmpty() || $glossaryTerms->isNotEmpty() || $parcours->isNotEmpty())
+        @php($hasResults = $fiches->isNotEmpty() || $glossaryTerms->isNotEmpty() || $parcours->isNotEmpty() || $projets->isNotEmpty())
 
         @if ($query === '')
             <div class="empty-state">
@@ -119,7 +119,7 @@
                 </p>
             @endif
             <p class="search-result-count" role="status">
-                {{ $fiches->count() }} fiche(s), {{ $parcours->count() }} parcours et {{ $glossaryTerms->count() }} terme(s) du glossaire trouvés.
+                {{ $fiches->count() }} fiche(s), {{ $parcours->count() }} parcours, {{ $projets->count() }} projet(s) et {{ $glossaryTerms->count() }} terme(s) du glossaire trouvés.
             </p>
 
             @if ($fiches->isNotEmpty())
@@ -155,6 +155,20 @@
                         @foreach ($parcours as $item)
                             <article class="fiche-card">
                                 <h3><a href="{{ route('parcours.show', $item) }}">{{ $item->title }}</a></h3>
+                                <p>{{ $item->summary }}</p>
+                            </article>
+                        @endforeach
+                    </div>
+                </section>
+            @endif
+
+            @if ($projets->isNotEmpty())
+                <section class="search-group" aria-labelledby="search-projets-title">
+                    <h2 id="search-projets-title">Projets complets</h2>
+                    <div class="fiche-grid">
+                        @foreach ($projets as $item)
+                            <article class="fiche-card">
+                                <h3><a href="{{ route('projets.show', $item) }}">{{ $item->title }}</a></h3>
                                 <p>{{ $item->summary }}</p>
                             </article>
                         @endforeach

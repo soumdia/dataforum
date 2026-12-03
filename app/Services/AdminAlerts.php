@@ -21,7 +21,7 @@ class AdminAlerts
         $this->send(
             Notification::make()
                 ->title('Nouvelle demande d’inscription')
-                ->body($user->name.' — '.($user->organization ?: 'organisation non précisée'))
+                ->body($user->name.', '.($user->organization ?: 'organisation non précisée'))
                 ->icon('heroicon-o-user-plus')
                 ->warning()
                 ->actions([
@@ -41,7 +41,7 @@ class AdminAlerts
         $this->send(
             Notification::make()
                 ->title($isVariant ? 'Nouvelle variante à analyser' : 'Nouvelle fiche proposée')
-                ->body(($isVariant ? 'Sur la fiche : ' : '').$title.' — par '.($soumission->author?->name ?? 'un membre'))
+                ->body(($isVariant ? 'Sur la fiche : ' : '').$title.', par '.($soumission->author?->name ?? 'un membre'))
                 ->icon($isVariant ? 'heroicon-o-code-bracket' : 'heroicon-o-document-plus')
                 ->info()
                 ->actions([
@@ -58,7 +58,7 @@ class AdminAlerts
         $this->send(
             Notification::make()
                 ->title('Erreur signalée sur une fiche')
-                ->body(($report->fiche?->title ?? 'Fiche').' — '.(FicheReport::KINDS[$report->kind] ?? $report->kind))
+                ->body(($report->fiche?->title ?? 'Fiche').' : '.(FicheReport::KINDS[$report->kind] ?? $report->kind))
                 ->icon('heroicon-o-flag')
                 ->danger()
                 ->actions([

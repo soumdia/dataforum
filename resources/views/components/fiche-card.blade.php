@@ -3,8 +3,10 @@
 <article class="fiche-card">
     <div class="fiche-card-topline">
         <span class="fiche-level">{{ $fiche->level_label }}</span>
-        @if ($fiche->reviewed_at)
+        @if ($fiche->reviewed_at && $fiche->code_executed)
             <span class="fiche-verified"><i data-lucide="badge-check" aria-hidden="true"></i> Vérifiée</span>
+        @elseif (! $fiche->code_executed)
+            <span class="fiche-untested">Code à tester</span>
         @endif
     </div>
     <h2><a href="{{ route('fiches.show', $fiche) }}">{{ $fiche->title }}</a></h2>

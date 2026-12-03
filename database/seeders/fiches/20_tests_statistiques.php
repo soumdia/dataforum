@@ -1,6 +1,6 @@
 <?php
 
-// Lot 20 — Partie 5 : statistique inférentielle et tests (1).
+// Lot 20 : Partie 5 : statistique inférentielle et tests (1).
 
 return [
     'taxonomies' => [],
@@ -30,7 +30,7 @@ return [
                 'Confondre significativité statistique et importance pratique : avec un très grand échantillon, un écart minuscule devient significatif.',
                 'Oublier de calculer la puissance avant l’étude, puis interpréter un résultat non significatif obtenu sur un petit échantillon.',
             ],
-            'program_part' => 'Partie 5 — Statistique descriptive, inférentielle et tests',
+            'program_part' => 'Partie 5 : Statistique descriptive, inférentielle et tests',
             'visualization' => 'hypothesis-test',
             'taxonomies' => ['domaine-statistique', 'etape-interpreter', 'outil-scipy', 'outil-statsmodels', 'outil-r-base'],
             'variants' => [
@@ -162,7 +162,7 @@ R,
                 'Rejeter un test t sur un grand échantillon à cause d’un Shapiro significatif, alors que le théorème central limite rend le test robuste.',
                 'Se passer du QQ-plot : un test donne une décision binaire, le graphique montre la nature de l’écart (asymétrie, queues, bimodalité).',
             ],
-            'program_part' => 'Partie 5 — Statistique descriptive, inférentielle et tests',
+            'program_part' => 'Partie 5 : Statistique descriptive, inférentielle et tests',
             'visualization' => 'distribution',
             'taxonomies' => ['domaine-statistique', 'objectif-decrire', 'etape-explorer', 'outil-scipy', 'outil-statsmodels', 'outil-scikit-learn', 'outil-r-base'],
             'variants' => [
@@ -292,7 +292,7 @@ R,
                 'Oublier que Levene en R (car) est centré sur la médiane par défaut, alors que d’autres logiciels le centrent sur la moyenne : précisez la version utilisée.',
                 'Enchaîner systématiquement un pré-test de variances puis Student ou Welch : ce choix en deux temps fausse le risque alpha global.',
             ],
-            'program_part' => 'Partie 5 — Statistique descriptive, inférentielle et tests',
+            'program_part' => 'Partie 5 : Statistique descriptive, inférentielle et tests',
             'visualization' => 'hypothesis-test',
             'taxonomies' => ['domaine-statistique', 'objectif-comparer-groupes', 'etape-explorer', 'outil-scipy', 'outil-r-base', 'outil-car'],
             'variants' => [
@@ -416,7 +416,7 @@ R,
                 'Imposer Student (var.equal = TRUE, equal_var=True) sans raison : Welch perd très peu quand les variances sont égales et protège quand elles diffèrent.',
                 'Oublier de rapporter l’écart des moyennes et son intervalle de confiance, seuls à renseigner sur l’ampleur de l’effet.',
             ],
-            'program_part' => 'Partie 5 — Statistique descriptive, inférentielle et tests',
+            'program_part' => 'Partie 5 : Statistique descriptive, inférentielle et tests',
             'visualization' => 'hypothesis-test',
             'taxonomies' => ['domaine-statistique', 'objectif-comparer-groupes', 'etape-interpreter', 'outil-scipy', 'outil-r-base'],
             'variants' => [
@@ -550,7 +550,7 @@ R,
                 'Oublier de transformer en facteur une variable de groupe codée par des nombres (C(group) en Python, factor() en R) : le modèle la traiterait comme numérique.',
                 'Interpréter les effets principaux d’une ANOVA à deux facteurs sans regarder d’abord l’interaction.',
             ],
-            'program_part' => 'Partie 5 — Statistique descriptive, inférentielle et tests',
+            'program_part' => 'Partie 5 : Statistique descriptive, inférentielle et tests',
             'visualization' => 'hypothesis-test',
             'taxonomies' => ['domaine-statistique', 'objectif-comparer-groupes', 'etape-interpreter', 'outil-statsmodels', 'outil-scipy', 'outil-pandas', 'outil-r-base'],
             'variants' => [
@@ -695,7 +695,7 @@ R,
                 'Après un Kruskal-Wallis significatif, comparer les paires sans correction : utilisez des comparaisons deux à deux ajustées (pairwise.wilcox.test avec p.adjust.method en R, ou test de Dunn).',
                 'Ignorer le message sur les ex aequo : avec des valeurs répétées, la p-value exacte n’existe pas et l’approximation normale doit être demandée explicitement.',
             ],
-            'program_part' => 'Partie 5 — Statistique descriptive, inférentielle et tests',
+            'program_part' => 'Partie 5 : Statistique descriptive, inférentielle et tests',
             'visualization' => 'hypothesis-test',
             'taxonomies' => ['domaine-statistique', 'objectif-comparer-groupes', 'etape-interpreter', 'outil-scipy', 'outil-r-base'],
             'variants' => [

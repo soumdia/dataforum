@@ -24,7 +24,7 @@ class SubmissionReviewed extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         $message = (new MailMessage)
-            ->subject('Mise à jour de votre contribution — Data Forum')
+            ->subject('Data Forum : mise à jour de votre contribution')
             ->greeting('Bonjour '.$notifiable->name)
             ->line('Statut : '.$this->soumission->status_label);
 

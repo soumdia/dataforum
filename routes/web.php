@@ -13,6 +13,7 @@ use App\Http\Controllers\FicheReportController;
 use App\Http\Controllers\GlossaryController;
 use App\Http\Controllers\MemberHomeController;
 use App\Http\Controllers\ParcoursController;
+use App\Http\Controllers\ProjetController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\UpdateFavoriteController;
 use App\Http\Controllers\UpdatePreferencesController;
@@ -72,6 +73,10 @@ Route::middleware(['auth', 'approved'])->group(function () {
     Route::delete('/compte/historique', ClearReadingHistoryController::class)->name('account.reading-history.destroy');
     Route::get('/glossaire', [GlossaryController::class, 'index'])->name('glossary.index');
     Route::get('/glossaire/{term:slug}', [GlossaryController::class, 'show'])->name('glossary.show');
+    Route::get('/projets', [ProjetController::class, 'index'])->name('projets.index');
+    Route::get('/projets/{projet:slug}', [ProjetController::class, 'show'])->name('projets.show');
+    Route::get('/projets/{projet:slug}/script/{langage}', [ProjetController::class, 'script'])->name('projets.script');
+    Route::get('/jeux-de-donnees', [ProjetController::class, 'datasets'])->name('datasets.index');
 });
 
 Route::middleware(['auth', 'approved', 'can:review-submissions'])

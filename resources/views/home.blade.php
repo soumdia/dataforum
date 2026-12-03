@@ -135,6 +135,35 @@
             <a class="topic-card" href="{{ route('parcours.index', ['objectif' => 'regression']) }}"><span class="topic-icon"><i data-lucide="database" aria-hidden="true"></i></span><h3>Prédire une valeur</h3><p>Comparer des modèles de régression et mesurer leurs erreurs.</p></a>
             <a class="topic-card" href="{{ route('parcours.index', ['objectif' => 'clustering']) }}"><span class="topic-icon"><i data-lucide="git-branch" aria-hidden="true"></i></span><h3>Découvrir des groupes</h3><p>Explorer les ressemblances sans variable cible connue.</p></a>
             <a class="topic-card" href="{{ route('parcours.index', ['objectif' => 'anomaly']) }}"><span class="topic-icon"><i data-lucide="alert-triangle" aria-hidden="true"></i></span><h3>Repérer des anomalies</h3><p>Prioriser les observations atypiques pour une revue adaptée.</p></a>
+            <a class="topic-card" href="{{ route('parcours.index', ['objectif' => 'prevision']) }}"><span class="topic-icon"><i data-lucide="layers" aria-hidden="true"></i></span><h3>Prévoir dans le temps</h3><p>Décomposer une série datée, la modéliser et valider la prévision dans le temps.</p></a>
+            <a class="topic-card" href="{{ route('parcours.index', ['objectif' => 'comparaison']) }}"><span class="topic-icon"><i data-lucide="target" aria-hidden="true"></i></span><h3>Comparer des groupes</h3><p>Choisir le bon test, vérifier ses hypothèses et mesurer l’ampleur de l’écart.</p></a>
+        </div>
+    </section>
+
+    <section class="container section section-bordered" id="projets" aria-labelledby="projets-title">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Des projets de bout en bout</p>
+                <h2 id="projets-title">Du fichier CSV à la conclusion</h2>
+                <p>Des projets complets montrent toute la démarche sur de vraies données : chargement, exploration, préparation, modèles, évaluation et interprétation. Chaque étape est codée en Python et en R, exécutée, et reliée aux fiches qui l’expliquent.</p>
+            </div>
+        </div>
+        <div class="card-grid">
+            <article class="fiche-card">
+                <div class="fiche-card-top"><span class="fiche-category">Régression</span><span class="topic-icon"><i data-lucide="folder-kanban" aria-hidden="true"></i></span></div>
+                <h3>Prédire le prix des logements</h3>
+                <p>Vingt mille quartiers californiens, des valeurs plafonnées à repérer, une régression linéaire puis une forêt aléatoire.</p>
+            </article>
+            <article class="fiche-card">
+                <div class="fiche-card-top"><span class="fiche-category">Classification</span><span class="topic-icon"><i data-lucide="folder-kanban" aria-hidden="true"></i></span></div>
+                <h3>Aider un diagnostic médical</h3>
+                <p>Comparer deux modèles, lire la courbe ROC et choisir un seuil qui ne laisse passer aucune tumeur maligne évitable.</p>
+            </article>
+            <article class="fiche-card">
+                <div class="fiche-card-top"><span class="fiche-category">Données</span><span class="topic-icon"><i data-lucide="download" aria-hidden="true"></i></span></div>
+                <h3>Les fichiers à télécharger</h3>
+                <p>Les mêmes jeux de données reviennent d’une fiche à l’autre : téléchargez le CSV et refaites chaque exemple chez vous.</p>
+            </article>
         </div>
     </section>
 

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Espace membre — Data Forum')
+@section('title', 'Espace membre | Data Forum')
 @section('content')
     <section class="container member-dashboard" aria-labelledby="member-title">
         <header class="member-dashboard-heading">
@@ -13,6 +13,8 @@
                     <a class="button button-secondary" href="{{ url('/admin') }}"><i data-lucide="layout-dashboard" aria-hidden="true"></i> Tableau de bord</a>
                 @endif
                 <a class="button button-secondary" href="{{ route('fiches.index') }}">Explorer les fiches</a>
+                <a class="button button-secondary" href="{{ route('projets.index') }}">Voir un projet complet</a>
+                <a class="button button-secondary" href="{{ route('datasets.index') }}">Jeux de données</a>
                 <a class="button button-secondary" href="{{ route('glossary.index') }}">Explorer le glossaire</a>
                 <a class="button button-secondary" href="{{ route('contributions.create') }}">Proposer une contribution</a>
                 <a class="button button-secondary" href="{{ route('contributions.index') }}">Mes contributions</a>

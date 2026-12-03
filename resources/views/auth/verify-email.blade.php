@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Vérifier votre adresse e-mail — Data Forum')
+@section('title', 'Vérifier votre adresse e-mail | Data Forum')
 @section('content')
     <section class="container auth-page" aria-labelledby="auth-title">
         <div class="auth-card">

@@ -17,6 +17,9 @@ class Variante extends Model
         'libraries',
         'code',
         'sample_output',
+        'figure_path',
+        'figure_alt',
+        'executed',
         'target_versions',
         'tested_versions',
         'position',
@@ -28,7 +31,30 @@ class Variante extends Model
             'libraries' => 'array',
             'target_versions' => 'array',
             'tested_versions' => 'array',
+            'executed' => 'boolean',
         ];
+    }
+
+    /**
+     * Langages acceptés pour une variante et leur libellé affiché.
+     */
+    public const LANGUAGES = [
+        'python' => 'Python',
+        'r' => 'R',
+        'sql' => 'SQL',
+        'java' => 'Java',
+        'bash' => 'Bash',
+        'dockerfile' => 'Dockerfile',
+    ];
+
+    /**
+     * Langages pour lesquels le membre peut enregistrer une préférence.
+     */
+    public const PREFERENCE_LANGUAGES = ['python', 'r'];
+
+    public function getLanguageLabelAttribute(): string
+    {
+        return self::LANGUAGES[$this->language] ?? ucfirst($this->language);
     }
 
     protected static function booted(): void

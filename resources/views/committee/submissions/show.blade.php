@@ -2,7 +2,7 @@
 
 @php($content = $soumission->content)
 
-@section('title', 'Relecture d’une contribution — Data Forum')
+@section('title', 'Relecture d’une contribution | Data Forum')
 
 @section('content')
     <section class="container contribution-page" aria-labelledby="review-title">
@@ -44,7 +44,7 @@
             <h3>Explication</h3><p>{{ $content['explanation'] }}</p>
             @if (! empty($content['parameters']))
                 <h3>Paramètres</h3>
-                <ul>@foreach ($content['parameters'] as $parameter)<li><strong>{{ $parameter['name'] }}</strong> — {{ $parameter['role'] }} {{ $parameter['effect_if_increased'] }} @if ($parameter['starting_value']) (valeur initiale : {{ $parameter['starting_value'] }}) @endif</li>@endforeach</ul>
+                <ul>@foreach ($content['parameters'] as $parameter)<li><strong>{{ $parameter['name'] }}</strong> : {{ $parameter['role'] }} {{ $parameter['effect_if_increased'] }} @if ($parameter['starting_value']) (valeur initiale : {{ $parameter['starting_value'] }}) @endif</li>@endforeach</ul>
             @endif
             @if (! empty($content['sample_output']))
                 <h3>Sortie attendue</h3><pre><code>{{ $content['sample_output'] }}</code></pre>

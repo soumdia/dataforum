@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'J’ai un dataset — parcours guidé Data Forum')
+@section('title', 'J’ai un dataset : parcours guidé | Data Forum')
 @section('description', 'Répondez à trois questions pour obtenir un parcours de data science adapté à votre objectif.')
 
 @section('content')

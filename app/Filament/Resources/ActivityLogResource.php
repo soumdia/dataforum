@@ -52,7 +52,7 @@ class ActivityLogResource extends Resource
                     ->formatStateUsing(fn (string $state): string => ActivityLog::ACTIONS[$state] ?? $state),
                 TextColumn::make('subject_label')->label('Concerne')->searchable()->wrap(),
                 TextColumn::make('actor_name')->label('Par')->searchable()->placeholder('Système'),
-                TextColumn::make('description')->label('Motif ou détail')->limit(80)->wrap()->placeholder('—'),
+                TextColumn::make('description')->label('Motif ou détail')->limit(80)->wrap()->placeholder('Aucun'),
             ])
             ->filters([
                 SelectFilter::make('action')->label('Action')->options(ActivityLog::ACTIONS),

@@ -1,6 +1,6 @@
 @extends('legal.layout')
 
-@section('title', 'Mentions légales — Data Forum')
+@section('title', 'Mentions légales | Data Forum')
 @section('description', 'Éditeur, hébergeur et contact du site Data Forum.')
 @section('legal-title', 'Mentions légales')
 

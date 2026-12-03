@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $term->term.' — Glossaire Data Forum')
+@section('title', $term->term.' | Glossaire Data Forum')
 @section('description', $term->definition)
 
 @section('content')

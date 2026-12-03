@@ -1,6 +1,6 @@
 <?php
 
-// Lot 0 — les cinq fiches de démarrage (étape 3).
+// Lot 0 : les cinq fiches de démarrage (étape 3).
 
 $taxonomyDefinitions = [
     ['type' => 'objectif', 'name' => 'Classification', 'slug' => 'objectif-classification'],
@@ -19,7 +19,7 @@ $taxonomyDefinitions = [
 $definitions = [
     [
         'slug' => 'random-forest',
-        'title' => 'Random Forest — forêt aléatoire',
+        'title' => 'Random Forest (forêt aléatoire)',
         'summary' => 'Combiner les décisions de plusieurs arbres pour classer des observations.',
         'principle' => 'Une forêt aléatoire entraîne plusieurs arbres de décision sur des échantillons et des sous-ensembles de variables différents. Pour une classification, chaque arbre vote ; la classe la plus souvent choisie devient la prédiction. Cette diversité réduit la dépendance à un seul arbre, sans rendre le modèle automatiquement interprétable ni exempt de surapprentissage.',
         'when_to_use' => [
@@ -40,7 +40,7 @@ $definitions = [
             'Comparer des exactitudes seules lorsque les classes sont déséquilibrées.',
             'Oublier que le découpage et la graine aléatoire influencent les résultats.',
         ],
-        'program_part' => 'Partie 9 — Machine learning supervisé',
+        'program_part' => 'Partie 9 : Machine learning supervisé',
         'visualization' => 'random-forest',
         'taxonomies' => ['objectif-classification', 'etape-entrainer', 'etape-evaluer', 'outil-scikit-learn', 'outil-randomforest'],
         'variants' => [
@@ -141,7 +141,7 @@ R,
     ],
     [
         'slug' => 'acp',
-        'title' => 'ACP — analyse en composantes principales',
+        'title' => 'ACP : analyse en composantes principales',
         'summary' => 'Résumer plusieurs variables numériques corrélées avec quelques axes synthétiques.',
         'principle' => 'L’analyse en composantes principales (ACP) construit de nouveaux axes qui résument la dispersion des variables numériques. La première composante conserve autant de variance que possible ; la suivante en conserve autant que possible tout en étant orthogonale à la première. Les axes résument les données, mais ne portent pas automatiquement une interprétation métier.',
         'when_to_use' => [
@@ -162,7 +162,7 @@ R,
             'Conclure à partir d’un plan factoriel qui ne résume qu’une faible part de la variance.',
             'Inclure dans l’ACP des identifiants ou des variables qualitatives codées par des nombres arbitraires.',
         ],
-        'program_part' => 'Partie 6 — Analyse de données multivariée',
+        'program_part' => 'Partie 6 : Analyse de données multivariée',
         'visualization' => 'pca',
         'taxonomies' => ['objectif-reduction-dimension', 'etape-explorer', 'outil-scikit-learn', 'outil-factominer'],
         'variants' => [
@@ -270,7 +270,7 @@ R,
             'Choisir un seuil sans tenir compte des faux positifs et des faux négatifs.',
             'Évaluer uniquement sur les données ayant servi à ajuster le modèle.',
         ],
-        'program_part' => 'Partie 7 — Modèles de régression et économétrie',
+        'program_part' => 'Partie 7 : Modèles de régression et économétrie',
         'visualization' => 'logistic-regression',
         'taxonomies' => ['objectif-classification', 'etape-entrainer', 'etape-evaluer', 'outil-scikit-learn', 'outil-r-base'],
         'variants' => [
@@ -374,7 +374,7 @@ R,
     ],
     [
         'slug' => 'k-means',
-        'title' => 'K-means — partitionnement en k groupes',
+        'title' => 'K-means : partitionnement en k groupes',
         'summary' => 'Regrouper des observations numériques autour de centres appris.',
         'principle' => 'K-means répartit les observations en k groupes en minimisant la somme des distances entre chaque observation et le centre de son groupe. L’algorithme alterne l’affectation aux centres et le recalcul de ces centres. Le résultat dépend de l’échelle des variables, du nombre de groupes choisi et des initialisations.',
         'when_to_use' => [
@@ -395,7 +395,7 @@ R,
             'Choisir k uniquement parce que le graphique paraît convaincant.',
             'Ignorer la sensibilité aux valeurs aberrantes et aux initialisations.',
         ],
-        'program_part' => 'Partie 10 — Apprentissage non supervisé',
+        'program_part' => 'Partie 10 : Apprentissage non supervisé',
         'visualization' => 'k-means',
         'taxonomies' => ['objectif-segmentation', 'etape-explorer', 'outil-scikit-learn', 'outil-r-base'],
         'variants' => [
@@ -491,7 +491,7 @@ R,
             'Découper au hasard des données dépendantes ou des observations temporelles.',
             'Oublier stratify en classification avec des classes de tailles différentes.',
         ],
-        'program_part' => 'Partie 11 — Évaluation, validation, optimisation et interprétabilité',
+        'program_part' => 'Partie 11 : Évaluation, validation, optimisation et interprétabilité',
         'visualization' => 'train-test-split',
         'taxonomies' => ['etape-preparer', 'etape-evaluer', 'outil-scikit-learn', 'outil-r-base'],
         'variants' => [

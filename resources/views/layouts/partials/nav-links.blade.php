@@ -4,6 +4,7 @@
         ['fiches.index', 'fiches.*', 'Fiches'],
         ['categories.index', 'categories.*', 'Catégories'],
         ['parcours.index', 'parcours.*', 'Parcours'],
+        ['projets.index', 'projets.*', 'Projets'],
         ['glossary.index', 'glossary.*', 'Glossaire'],
         ['contributions.create', 'contributions.*', 'Contribuer'],
     ] as [$routeName, $pattern, $label])

@@ -21,7 +21,7 @@ class SubmissionReceived extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('Nouvelle soumission à relire — Data Forum')
+            ->subject('Data Forum : nouvelle soumission à relire')
             ->greeting('Bonjour '.$notifiable->name)
             ->line('Une nouvelle contribution attend une relecture.')
             ->action('Ouvrir la soumission', route('committee.submissions.show', $this->soumission));

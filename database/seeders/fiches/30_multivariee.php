@@ -1,8 +1,8 @@
 <?php
 
-// Lot 30 — Partie 6 : analyse de données multivariée (école française d’analyse des données).
+// Lot 30 : Partie 6 : analyse de données multivariée (école française d’analyse des données).
 
-$partie = 'Partie 6 — Analyse de données multivariée';
+$partie = 'Partie 6 : Analyse de données multivariée';
 
 return [
     'taxonomies' => [],
@@ -342,7 +342,7 @@ R,
         ],
         [
             'slug' => 'afc',
-            'title' => 'AFC — analyse factorielle des correspondances',
+            'title' => 'AFC : analyse factorielle des correspondances',
             'level' => 'intermediaire',
             'summary' => 'Représenter sur un même plan les lignes et les colonnes d’un tableau de contingence pour visualiser leurs attractions.',
             'principle' => 'L’analyse factorielle des correspondances (AFC) s’applique à un tableau de contingence qui croise deux variables qualitatives. Elle compare des profils : un profil-ligne est la répartition, en pourcentage, d’une ligne entre les colonnes. La distance entre profils est la distance du khi-deux, qui donne plus de poids aux colonnes rares. L’inertie totale vaut le khi-deux divisé par l’effectif : l’AFC décompose donc l’écart à l’indépendance en axes. Lignes et colonnes sont représentées simultanément : une ligne et une colonne proches et loin du centre s’attirent (elles sont associées plus souvent qu’attendu).',
@@ -513,7 +513,7 @@ R,
         ],
         [
             'slug' => 'acm',
-            'title' => 'ACM — analyse des correspondances multiples',
+            'title' => 'ACM : analyse des correspondances multiples',
             'level' => 'avance',
             'summary' => 'Résumer un ensemble de variables qualitatives (questionnaire, symptômes) en axes, à partir du tableau disjonctif complet.',
             'principle' => 'L’analyse des correspondances multiples (ACM) généralise l’AFC à plusieurs variables qualitatives. Chaque variable est transformée en autant de colonnes 0/1 qu’elle a de modalités : c’est le tableau disjonctif complet. Deux individus sont proches s’ils partagent beaucoup de modalités ; une modalité est d’autant plus éloignée du centre qu’elle est rare. On nomme les axes avec les contributions des modalités et le rapport de corrélation (eta²) des variables. Les modalités très rares peuvent capter un axe entier : il faut les repérer avant l’analyse et, si besoin, les regrouper. Les pourcentages d’inertie d’une ACM sont naturellement faibles et ne se comparent pas à ceux d’une ACP.',
@@ -700,7 +700,7 @@ R,
         ],
         [
             'slug' => 'afdm',
-            'title' => 'AFDM — analyse factorielle de données mixtes',
+            'title' => 'AFDM : analyse factorielle de données mixtes',
             'level' => 'avance',
             'summary' => 'Réduire la dimension d’un tableau qui mélange variables quantitatives et qualitatives en leur donnant un poids équilibré.',
             'principle' => 'L’analyse factorielle de données mixtes (AFDM) combine l’ACP et l’ACM. Les variables quantitatives sont centrées-réduites comme dans une ACP normée ; les variables qualitatives sont codées en tableau disjonctif et pondérées comme dans une ACM. Ce double traitement donne à chaque variable, quel que soit son type, une influence comparable sur les axes. La liaison d’une variable avec un axe se lit avec un même indicateur : le r² (corrélation au carré) pour une quantitative, le rapport de corrélation eta² pour une qualitative. On nomme ainsi les axes en mélangeant les deux types de variables.',
@@ -879,7 +879,7 @@ R,
         ],
         [
             'slug' => 'cah',
-            'title' => 'CAH — classification ascendante hiérarchique',
+            'title' => 'CAH : classification ascendante hiérarchique',
             'level' => 'intermediaire',
             'summary' => 'Regrouper pas à pas les individus les plus proches pour obtenir un arbre (dendrogramme) et choisir un nombre de classes.',
             'principle' => 'La classification ascendante hiérarchique (CAH) part d’une classe par individu, puis fusionne à chaque étape les deux classes les plus proches, jusqu’à n’en avoir plus qu’une. Il faut choisir une distance entre individus (souvent euclidienne, sur des variables standardisées) et un critère d’agrégation entre classes. Le critère de Ward fusionne les deux classes dont la réunion augmente le moins l’inertie intra-classe : il produit des classes compactes et de tailles équilibrées. Le résultat est un dendrogramme, dont la hauteur de chaque fusion mesure son coût. On coupe l’arbre là où un grand saut de hauteur apparaît : fusionner au-delà réunirait des groupes très différents.',
@@ -1024,7 +1024,7 @@ R,
         ],
         [
             'slug' => 'hcpc',
-            'title' => 'HCPC — classification sur composantes principales',
+            'title' => 'HCPC : classification sur composantes principales',
             'level' => 'intermediaire',
             'summary' => 'Enchaîner ACP et CAH de Ward sur les composantes, choisir le nombre de classes et décrire chaque classe par des valeurs-tests.',
             'principle' => 'La classification hiérarchique sur composantes principales (HCPC) enchaîne deux méthodes. Une ACP (ou une ACM, une AFDM) transforme d’abord les variables en composantes ; on garde les premières, ce qui retire une partie du bruit. Une CAH de Ward est ensuite réalisée sur ces composantes. Le nombre de classes est proposé là où le gain d’inertie chute nettement. Chaque classe est enfin décrite par des valeurs-tests (v.test) : une valeur-test supérieure à 2 en valeur absolue signale une variable dont la moyenne dans la classe s’écarte nettement de la moyenne générale.',

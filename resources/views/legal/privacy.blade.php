@@ -1,6 +1,6 @@
 @extends('legal.layout')
 
-@section('title', 'Politique de confidentialité — Data Forum')
+@section('title', 'Politique de confidentialité | Data Forum')
 @section('description', 'Quelles données Data Forum conserve, pourquoi, et comment les exporter ou les supprimer.')
 @section('legal-title', 'Politique de confidentialité')
 

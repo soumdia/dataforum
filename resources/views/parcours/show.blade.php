@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $parcours->title.' — Parcours Data Forum')
+@section('title', $parcours->title.' | Parcours Data Forum')
 @section('description', $parcours->summary)
 
 @section('content')
@@ -25,7 +25,7 @@
             <p>{{ $parcours->summary }}</p>
             <progress max="{{ max($totalSteps, 1) }}" value="{{ $completedCount }}" aria-label="Progression du parcours"></progress>
             @if ($progression->completed_at)
-                <p class="methodology-complete" role="status">Parcours terminé — progression enregistrée.</p>
+                <p class="methodology-complete" role="status">Parcours terminé, progression enregistrée.</p>
             @endif
         </header>
 
@@ -102,6 +102,17 @@
             </ol>
         </section>
 
+        @if ($projet)
+            <section class="project-dataset-card" aria-labelledby="parcours-projet-title">
+                <div>
+                    <p class="sidebar-title">Voir la démarche appliquée</p>
+                    <h2 id="parcours-projet-title" class="project-subtitle">{{ $projet->title }}</h2>
+                    <p>Ce projet complet suit les mêmes étapes, du fichier <code>{{ $projet->dataset }}</code> jusqu’à la conclusion, avec le code Python et R exécuté.</p>
+                </div>
+                <a class="button button-secondary" href="{{ route('projets.show', $projet) }}">Ouvrir le projet</a>
+            </section>
+        @endif
+
         @php
             $checklist = collect([$parcours->title, ''])
                 ->push('Modèles à comparer :')
@@ -111,7 +122,7 @@
                 ->merge(collect($parcours->metrics)->map(fn ($metric) => '- '.$metric['name'].' : '.$metric['description']))
                 ->push('')
                 ->push('Étapes :')
-                ->merge($steps->map(fn ($step) => (in_array($step->id, $completedStepIds, true) ? '[x] ' : '[ ] ').$step->position.'. '.$step->title.' — '.$step->description))
+                ->merge($steps->map(fn ($step) => (in_array($step->id, $completedStepIds, true) ? '[x] ' : '[ ] ').$step->position.'. '.$step->title.' : '.$step->description))
                 ->implode("\n");
         @endphp
         <section class="checklist-export" aria-labelledby="checklist-export-title">

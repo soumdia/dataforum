@@ -66,7 +66,7 @@ class FicheReportResource extends Resource
                         'traite' => 'success',
                         default => 'gray',
                     }),
-                TextColumn::make('handler.name')->label('Traité par')->placeholder('—'),
+                TextColumn::make('handler.name')->label('Traité par')->placeholder('Personne'),
             ])
             ->filters([
                 SelectFilter::make('status')->label('Statut')->options(FicheReport::STATUSES),

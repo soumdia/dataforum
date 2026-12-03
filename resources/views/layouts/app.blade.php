@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#05070D">
     <meta name="description" content="@yield('description', 'Des codes expliqués en français et une méthodologie pas à pas pour la data science.')">
-    <title>@yield('title', 'Data Forum — comprendre la data, ligne par ligne')</title>
+    <title>@yield('title', 'Data Forum : comprendre la data, ligne par ligne')</title>
     <script>
         (() => {
             const accountTheme = @auth @json(auth()->user()->theme) @else null @endauth;

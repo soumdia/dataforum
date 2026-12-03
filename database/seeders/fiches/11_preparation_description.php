@@ -1,13 +1,13 @@
 <?php
 
-// Lot 11 — préparation des données et statistique descriptive.
+// Lot 11 : préparation des données et statistique descriptive.
 
 return [
     'taxonomies' => [],
     'fiches' => [
         [
             'slug' => 'feature-engineering',
-            'title' => 'Feature engineering — créer des variables',
+            'title' => 'Feature engineering : créer des variables',
             'level' => 'intermediaire',
             'summary' => 'Construire de nouvelles variables utiles (ratios, interactions, agrégats, dates) à partir des colonnes existantes.',
             'principle' => 'Le feature engineering (ingénierie des variables) consiste à fabriquer de nouvelles colonnes qui rendent l’information plus facile à exploiter par un modèle ou par un analyste. Un ratio rapporte une quantité à une autre, par exemple un montant divisé par un nombre d’articles. Une interaction combine deux variables pour capter un effet conjoint, comme « gros achat et week-end ». Un agrégat résume un groupe (moyenne ou nombre d’achats par client) et le recopie sur chaque ligne. Une date se décompose en mois, jour de la semaine ou durée écoulée depuis un événement. Chaque variable créée doit avoir un sens métier et être calculable de la même façon au moment de la prédiction.',
@@ -30,7 +30,7 @@ return [
                 'Créer des variables très corrélées entre elles (montant, montant moyen, montant total) puis interpréter leurs coefficients séparément.',
                 'Ne pas documenter la formule de chaque variable, ce qui empêche de la recalculer sur de nouvelles données.',
             ],
-            'program_part' => 'Partie 3 — Préparation et exploration des données',
+            'program_part' => 'Partie 3 : Préparation et exploration des données',
             'visualization' => 'encoding',
             'taxonomies' => ['domaine-preparation', 'etape-preparer', 'outil-pandas', 'outil-r-base'],
             'variants' => [
@@ -190,7 +190,7 @@ R,
                 'Penser qu’une méthode donne « la » bonne liste alors que filtre, RFE et Lasso peuvent diverger.',
                 'Choisir k ou n_features_to_select au hasard sans comparer plusieurs valeurs en validation.',
             ],
-            'program_part' => 'Partie 3 — Préparation et exploration des données',
+            'program_part' => 'Partie 3 : Préparation et exploration des données',
             'visualization' => 'feature-importance',
             'taxonomies' => ['domaine-preparation', 'etape-preparer', 'outil-scikit-learn', 'outil-pandas', 'outil-glmnet'],
             'variants' => [
@@ -330,7 +330,7 @@ R,
                 'Oublier que le sous-échantillonnage jette de l’information et rend les résultats plus variables.',
                 'Interpréter les probabilités d’un modèle pondéré ou rééchantillonné comme des fréquences réelles.',
             ],
-            'program_part' => 'Partie 3 — Préparation et exploration des données',
+            'program_part' => 'Partie 3 : Préparation et exploration des données',
             'visualization' => 'imbalance',
             'taxonomies' => ['objectif-classification', 'domaine-preparation', 'etape-preparer', 'etape-evaluer', 'outil-imbalanced-learn', 'outil-scikit-learn', 'outil-caret'],
             'variants' => [
@@ -484,7 +484,7 @@ R,
                 'Oublier handle_unknown="ignore" et obtenir une erreur quand une modalité nouvelle apparaît dans le test.',
                 'Appliquer la même transformation à toutes les colonnes, y compris aux variables qualitatives ou aux identifiants.',
             ],
-            'program_part' => 'Partie 3 — Préparation et exploration des données',
+            'program_part' => 'Partie 3 : Préparation et exploration des données',
             'visualization' => 'pipeline',
             'taxonomies' => ['domaine-preparation', 'etape-preparer', 'outil-scikit-learn', 'outil-pandas', 'outil-recipes'],
             'variants' => [
@@ -643,7 +643,7 @@ R,
                 'Oublier qu’il existe plusieurs définitions des quantiles : sur de petits échantillons, deux logiciels peuvent donner des quartiles légèrement différents.',
                 'Rapporter la moyenne d’une variable très asymétrique (revenus, durées) comme une valeur « typique ».',
             ],
-            'program_part' => 'Partie 5 — Statistique descriptive, inférentielle et tests',
+            'program_part' => 'Partie 5 : Statistique descriptive, inférentielle et tests',
             'visualization' => 'distribution',
             'taxonomies' => ['objectif-decrire', 'domaine-statistique', 'etape-explorer', 'outil-pandas', 'outil-scipy', 'outil-r-base'],
             'variants' => [
@@ -772,7 +772,7 @@ R,
                 'Conclure à la normalité parce que l’asymétrie est proche de 0, sans regarder l’aplatissement ni un graphique.',
                 'Interpréter un coefficient calculé sur une dizaine de valeurs comme une caractéristique stable de la population.',
             ],
-            'program_part' => 'Partie 5 — Statistique descriptive, inférentielle et tests',
+            'program_part' => 'Partie 5 : Statistique descriptive, inférentielle et tests',
             'visualization' => 'distribution',
             'taxonomies' => ['objectif-decrire', 'domaine-statistique', 'etape-explorer', 'outil-scipy', 'outil-pandas', 'outil-e1071'],
             'variants' => [
@@ -890,7 +890,7 @@ R,
                 'Interpréter une différence de profils comme une relation de cause à effet (la classe ne « cause » pas seule la survie).',
                 'Oublier que le tableau Titanic de R agrège déjà les individus : ce sont des effectifs, pas des lignes de données.',
             ],
-            'program_part' => 'Partie 5 — Statistique descriptive, inférentielle et tests',
+            'program_part' => 'Partie 5 : Statistique descriptive, inférentielle et tests',
             'visualization' => 'contingency-table',
             'taxonomies' => ['objectif-decrire', 'objectif-liaison', 'domaine-statistique', 'etape-explorer', 'outil-pandas', 'outil-r-base'],
             'variants' => [

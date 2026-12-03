@@ -76,7 +76,8 @@ class SearchSuggestionService
     {
         return collect(Cache::remember('dataforum.search.vocabulary', now()->addMinutes(10), function (): array {
             $titles = Fiche::query()->published()->pluck('title')
-                ->flatMap(fn (string $title): array => array_map('trim', explode('—', $title)));
+                // « Random Forest (forêt aléatoire) » et « ACP : analyse… » donnent chacun deux expressions.
+                ->flatMap(fn (string $title): array => array_values(array_filter(array_map('trim', preg_split('/[:()]/u', $title) ?: []))));
             $glossary = GlossaryTerm::query()->get(['term', 'synonyms'])
                 ->flatMap(fn (GlossaryTerm $term): array => [$term->term, ...($term->synonyms ?? [])]);
             $synonyms = SearchSynonym::query()->get(['term', 'synonyms'])

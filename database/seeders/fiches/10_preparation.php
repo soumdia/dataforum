@@ -1,8 +1,8 @@
 <?php
 
-// Lot 10 — Partie 3 : préparation et exploration des données (neuf fiches).
+// Lot 10 : Partie 3 : préparation et exploration des données (neuf fiches).
 
-$partie = 'Partie 3 — Préparation et exploration des données';
+$partie = 'Partie 3 : Préparation et exploration des données';
 
 $fiches = [
     [

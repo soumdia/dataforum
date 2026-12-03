@@ -83,29 +83,33 @@ L’administration se trouve sur `/admin`. Elle permet de consulter les demandes
 
 Les autorisations sont gérées par `spatie/laravel-permission`. Les rôles `admin`, `comite` et `membre` sont installés avec le seeder. Les e-mails de vérification, d’acceptation, de refus, de suspension et de revue des contributions sont envoyés via le transport configuré dans Laravel ; les notifications de contribution sont aussi conservées en base.
 
-## Fiches de démarrage
+## Contenu de référence
 
-`php artisan migrate --seed` crée les tables des fiches, variantes, explications de blocs, paramètres, taxonomies, parcours, progressions, soumissions, commentaires de revue, révisions historisées, notifications, glossaire, favoris et historique de lecture. Le seeder ajoute 62 fiches en français (préparation, statistique et tests, analyse multivariée, régressions, modèles supervisés, évaluation), chacune avec une variante Python et une variante R. Il ajoute également quatre parcours méthodologiques, chacun avec cinq étapes ordonnées et des recommandations de modèles et de métriques, ainsi qu’un glossaire de 82 notions et 45 groupes de synonymes de recherche.
+`php artisan migrate --seed` crée les tables (fiches, variantes, explications de blocs, paramètres, taxonomies, parcours, progressions, projets, soumissions, revues, révisions, notifications, glossaire, favoris, historique de lecture) et charge le contenu de référence, publié d’office :
 
-Le corpus de lancement compte 62 fiches complètes ; elles restent en brouillon jusqu’à leur validation par le comité.
+- **333 fiches** en français couvrant les 24 parties du programme :
+  - **113 fiches au code exécuté et vérifié** (une variante Python et une variante R, sortie réelle, 38 graphiques produits par le code) ;
+  - **220 fiches au code « à tester »** (`executed => false`) pour les notions qui demandent des outils absents de la machine de vérification : SQL et bases de données, Java et MapReduce, deep learning, NLP, LLM locaux, big data, MLOps, méthodes avancées, éthique, algorithmique, optimisation, web scraping, text mining, réseaux de neurones sur graphes. Leur code est rédigé et expliqué ligne à ligne, sans sortie inventée ; le site les signale par « Code non exécuté : à tester ».
+- **4 projets complets** (`/projets`), du fichier CSV à la conclusion, en Python et en R : prix des logements en Californie (régression), aide au diagnostic du cancer du sein (classification), profils des décathloniens (ACP et classification), prévision du trafic aérien (séries temporelles).
+- **7 jeux de données CSV** téléchargeables (`public/datasets`, page `/jeux-de-donnees`), réutilisés par les fiches et les projets.
+- **6 parcours** qui commencent tous par le chargement et la description du fichier, un glossaire de 108 notions et des synonymes de recherche.
 
-Chaque modification ou décision éditoriale archive le contenu complet précédent de la fiche, avec le nom du relecteur, la date, le motif et, pour une publication, la checklist. La commande `php artisan db:seed` préserve les fiches publiées ou ayant déjà un historique de revue au lieu d’écraser leur contenu.
+Seules les propositions des membres passent par le comité. La commande `php artisan db:seed` préserve les fiches publiées ou ayant un historique de revue au lieu d’écraser leur contenu ; pour recharger le contenu de référence en local, utilisez `php artisan migrate:fresh --seed`.
 
-Les variantes et leurs sorties ont été exécutées avec Python 3.13.5 et R 4.5.2 ; les versions des librairies sont affichées sur chaque fiche. Les fiches restent en brouillon jusqu’à leur revue éditoriale ; elles ne sont donc pas encore listées pour les membres.
+## Vérifier le code des fiches et des projets
 
-## Vérifier le code des fiches
-
-Le code de chaque fiche doit avoir été exécuté. Indiquez les interpréteurs dans `.env` (`DATAFORUM_PYTHON`, `DATAFORUM_RSCRIPT`), puis :
+Tout code publié doit avoir été exécuté. Indiquez les interpréteurs dans `.env` (`DATAFORUM_PYTHON`, `DATAFORUM_RSCRIPT`), puis :
 
 ```powershell
-php artisan dataforum:verifier-fiches            # tout le corpus (plusieurs minutes)
-php artisan dataforum:verifier-fiches --lot=40_  # un seul lot
+php artisan dataforum:verifier-fiches            # tout le corpus (une vingtaine de minutes)
+php artisan dataforum:verifier-fiches --lot=45_  # un seul lot
 php artisan dataforum:verifier-fiches acp --langage=r
+php artisan dataforum:verifier-projets           # les 4 projets, chaque langage d’un seul tenant
 ```
 
-La commande exécute chaque variante Python et R et compare sa sortie à celle affichée dans la fiche. Les fiches sont rangées par lots dans `database/seeders/fiches/` ; la charte de rédaction technique est dans `database/seeders/fiches/LISEZMOI.md`.
+Les commandes copient les CSV de `public/datasets` à côté des scripts, exécutent chaque variante, comparent la sortie à celle publiée et régénèrent les graphiques dans `public/figures/`. Chartes de rédaction : `database/seeders/fiches/LISEZMOI.md` et `database/seeders/projets/LISEZMOI.md`.
 
-Paquets nécessaires : Python 3.13 avec NumPy, pandas, scikit-learn, SciPy, statsmodels, pingouin, prince, imbalanced-learn, xgboost et lightgbm ; R 4.5 avec FactoMineR, randomForest, rpart, gbm, xgboost, lightgbm, caret, car, MASS, mice, recipes, pROC, e1071, cluster, glmnet, ipred, lmtest, nortest et boot.
+Paquets nécessaires : Python 3.13 avec NumPy, pandas, scikit-learn, SciPy, statsmodels, matplotlib, seaborn, joblib, pingouin, prince, imbalanced-learn, xgboost et lightgbm ; R 4.5 avec readr, dplyr, tidyr, ggplot2, lubridate, stringr, forecast, tseries, FactoMineR, factoextra, randomForest, ranger, rpart, gbm, xgboost, lightgbm, caret, nnet, car, MASS, mice, recipes, rsample, yardstick, pROC, e1071, class, cluster, dbscan, psych, GPArotation, glmnet, ipred, lmtest, nortest et boot.
 
 ## Mise en production
 

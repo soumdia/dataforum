@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Parcours;
 use App\Models\ParcoursEtape;
 use App\Models\ParcoursProgression;
+use App\Models\Projet;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -36,6 +37,27 @@ class ParcoursController extends Controller
             'top_k' => 'Précision dans les K premières alertes : prioriser une capacité de revue limitée',
             'review_rate' => 'Taux d’alertes à examiner : maîtriser le volume envoyé aux équipes',
         ],
+        'prevision' => [
+            'mae' => 'MAE : une erreur moyenne dans l’unité de la série',
+            'rmse' => 'RMSE : pénaliser les grosses erreurs de prévision',
+            'mape' => 'MAPE : une erreur en pourcentage, facile à comparer',
+        ],
+        'comparaison' => [
+            'effect_size' => 'Taille d’effet : savoir si la différence compte en pratique',
+            'p_value' => 'p-value : savoir si la différence peut être due au hasard',
+            'confidence_interval' => 'Intervalle de confiance : connaître la fourchette de la différence',
+        ],
+    ];
+
+    /**
+     * Type de projet complet qui illustre chaque parcours.
+     */
+    private const PROJECT_TYPES = [
+        'classification' => 'classification',
+        'regression' => 'regression',
+        'clustering' => 'segmentation',
+        'prevision' => 'prevision',
+        'comparaison' => 'statistique',
     ];
 
     public function index(Request $request): View
@@ -116,6 +138,9 @@ class ParcoursController extends Controller
                 $parcours->problem_type,
                 $progression->answers['labels_known'],
             ),
+            'projet' => isset(self::PROJECT_TYPES[$parcours->problem_type])
+                ? Projet::query()->where('problem_type', self::PROJECT_TYPES[$parcours->problem_type])->orderBy('position')->first()
+                : null,
         ]);
     }
 
@@ -157,6 +182,14 @@ class ParcoursController extends Controller
 
     private function labelsGuidance(string $problemType, string $labelsKnown): string
     {
+        if ($problemType === 'prevision') {
+            return 'Ici, la cible est la série elle-même : les valeurs passées servent à prévoir les suivantes. Ne mélangez jamais l’ordre des périodes et gardez les dernières pour le test.';
+        }
+
+        if ($problemType === 'comparaison') {
+            return 'Vérifiez que chaque observation appartient à un seul groupe, ou que les mesures sont appariées (avant et après sur les mêmes personnes) : le choix du test en dépend.';
+        }
+
         if (in_array($problemType, ['classification', 'regression'], true)) {
             return match ($labelsKnown) {
                 'oui' => 'Gardez la cible séparée des variables utilisées pour apprendre et réservez des observations pour une évaluation indépendante.',

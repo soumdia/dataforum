@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title') — Data Forum</title>
+    <title>@yield('title') | Data Forum</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <style>
         :root { --bg: #FFFFFF; --text: #0F172A; --muted: #475569; --accent: #0E7490; --border: rgba(148,163,184,0.16); }

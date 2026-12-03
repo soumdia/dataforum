@@ -42,7 +42,7 @@ class AdminPanelProvider extends PanelProvider
             // Cloche de notifications : inscriptions, propositions et signalements à traiter.
             ->databaseNotifications()
             ->databaseNotificationsPolling('30s')
-            ->brandName('Data Forum — Administration')
+            ->brandName('Data Forum, administration')
             ->navigationItems([
                 NavigationItem::make('Propositions à relire')
                     ->url(fn (): string => route('committee.submissions.index'))

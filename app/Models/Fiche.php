@@ -31,6 +31,7 @@ class Fiche extends Model
         'featured_at',
         'program_part',
         'visualization',
+        'code_executed',
     ];
 
     protected function casts(): array
@@ -41,6 +42,7 @@ class Fiche extends Model
             'common_errors' => 'array',
             'reviewed_at' => 'datetime',
             'featured_at' => 'datetime',
+            'code_executed' => 'boolean',
         ];
     }
 
@@ -94,7 +96,7 @@ class Fiche extends Model
             'objectives' => $taxonomies->where('type', 'objectif')->pluck('slug')->values()->all(),
             'taxonomy_terms' => $taxonomies->pluck('name')->values()->all(),
             'level' => $this->level,
-            'verified' => $this->reviewed_at !== null,
+            'verified' => $this->reviewed_at !== null && (bool) ($this->code_executed ?? true),
             'reviewed_at' => $this->reviewed_at?->timestamp,
         ];
     }

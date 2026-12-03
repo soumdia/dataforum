@@ -4,7 +4,7 @@
     $asLines = static fn (array|null $items): string => implode("\n", $items ?? []);
 @endphp
 
-@section('title', 'Modifier le brouillon — '.$fiche->title)
+@section('title', 'Modifier le brouillon : '.$fiche->title)
 
 @section('content')
     <section class="container contribution-page" aria-labelledby="editorial-edit-title">

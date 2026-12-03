@@ -72,6 +72,7 @@ class FichesSeeder extends Seeder
                     'reviewed_at' => $fiche->reviewed_at ?? now(),
                     'program_part' => $definition['program_part'],
                     'visualization' => $definition['visualization'] ?? null,
+                    'code_executed' => collect($definition['variants'])->every(fn (array $variant): bool => ($variant['executed'] ?? true) !== false),
                 ])->save();
 
                 $fiche->taxonomies()->sync(
@@ -94,8 +95,13 @@ class FichesSeeder extends Seeder
                             'libraries' => $variantDefinition['libraries'],
                             'code' => $variantDefinition['code'],
                             'target_versions' => $variantDefinition['target_versions'],
-                            'sample_output' => $variantDefinition['sample_output'],
-                            'tested_versions' => $variantDefinition['tested_versions'],
+                            'sample_output' => $variantDefinition['sample_output'] ?? null,
+                            'figure_path' => isset($variantDefinition['figure'])
+                                ? self::figurePath($definition['slug'], $variantDefinition['slug'])
+                                : null,
+                            'figure_alt' => $variantDefinition['figure_alt'] ?? null,
+                            'executed' => $variantDefinition['executed'] ?? true,
+                            'tested_versions' => $variantDefinition['tested_versions'] ?? [],
                             'position' => $position,
                         ],
                     );
@@ -152,5 +158,14 @@ class FichesSeeder extends Seeder
         sort($files);
 
         return array_map(static fn (string $file): array => require $file, $files);
+    }
+
+    /**
+     * Emplacement public du graphique produit par une variante (généré par
+     * « php artisan dataforum:verifier-fiches », qui exécute le code).
+     */
+    public static function figurePath(string $ficheSlug, string $variantSlug): string
+    {
+        return 'figures/fiches/'.$ficheSlug.'-'.$variantSlug.'.png';
     }
 }

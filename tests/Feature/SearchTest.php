@@ -29,7 +29,7 @@ class SearchTest extends TestCase
 
         $this->getJson(route('search.suggestions', ['q' => 'RF']))
             ->assertOk()
-            ->assertJsonPath('fiches.0.title', 'Random Forest — forêt aléatoire')
+            ->assertJsonPath('fiches.0.title', 'Random Forest (forêt aléatoire)')
             ->assertJsonPath('groups.parcours', [])
             ->assertJsonPath('groups.glossaire', []);
     }
@@ -50,7 +50,7 @@ class SearchTest extends TestCase
                 'library' => 'scikit-learn',
             ]))
             ->assertOk()
-            ->assertSee('Random Forest — forêt aléatoire');
+            ->assertSee('Random Forest (forêt aléatoire)');
 
         $this->get(route('search.index', [
             'q' => 'Random Forest',
@@ -59,7 +59,7 @@ class SearchTest extends TestCase
         ]))
             ->assertOk()
             ->assertSee('Forêt aléatoire')
-            ->assertDontSee('Random Forest — forêt aléatoire');
+            ->assertDontSee('Random Forest (forêt aléatoire)');
     }
 
     public function test_search_is_restricted_to_verified_approved_members_and_two_character_queries(): void

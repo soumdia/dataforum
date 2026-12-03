@@ -60,7 +60,7 @@ class UserResource extends Resource
                         'refuse', 'suspendu' => 'danger',
                         default => 'warning',
                     }),
-                TextColumn::make('committeeDomains.name')->label('Domaines du comité')->badge()->placeholder('—'),
+                TextColumn::make('committeeDomains.name')->label('Domaines du comité')->badge()->placeholder('Aucun'),
                 TextColumn::make('created_at')->label('Inscription')->dateTime()->sortable(),
             ])
             ->filters([

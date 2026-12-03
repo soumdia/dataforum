@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Revue éditoriale — Data Forum')
+@section('title', 'Revue éditoriale | Data Forum')
 
 @section('content')
     <section class="container contribution-page" aria-labelledby="committee-fiches-title">

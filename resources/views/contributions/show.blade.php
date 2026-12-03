@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Suivi de contribution — Data Forum')
+@section('title', 'Suivi de contribution | Data Forum')
 
 @section('content')
     @php($content = $soumission->content)

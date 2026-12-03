@@ -1,8 +1,8 @@
 <?php
 
-// Lot 60 — Partie 11 : évaluation, validation, optimisation et interprétabilité.
+// Lot 60 : Partie 11 : évaluation, validation, optimisation et interprétabilité.
 
-$partie = 'Partie 11 — Évaluation, validation, optimisation et interprétabilité';
+$partie = 'Partie 11 : Évaluation, validation, optimisation et interprétabilité';
 
 return [
     'taxonomies' => [],

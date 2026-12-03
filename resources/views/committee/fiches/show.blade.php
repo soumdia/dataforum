@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Relecture éditoriale — '.$fiche->title)
+@section('title', 'Relecture éditoriale : '.$fiche->title)
 
 @section('content')
     <section class="container contribution-page" aria-labelledby="editorial-review-title">
@@ -74,7 +74,7 @@
                 <h3>Explications par bloc</h3>
                 @foreach ($variant->explanations as $explanation)
                     <section class="editorial-explanation">
-                        <h4>{{ $explanation->title }} · lignes {{ $explanation->line_start }}–{{ $explanation->line_end }}</h4>
+                        <h4>{{ $explanation->title }} · lignes {{ $explanation->line_start }} à {{ $explanation->line_end }}</h4>
                         <p>{{ $explanation->explanation }}</p>
                     </section>
                 @endforeach

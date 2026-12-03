@@ -1,6 +1,6 @@
 <?php
 
-// Lot 40 — Partie 7 : modèles de régression et économétrie (lecture des sorties, hypothèses).
+// Lot 40 : Partie 7 : modèles de régression et économétrie (lecture des sorties, hypothèses).
 
 return [
     'taxonomies' => [],
@@ -30,7 +30,7 @@ return [
                 'Juger le modèle sur le seul R² sans regarder le graphique des résidus.',
                 'Inverser les rôles de x et de y : la régression de y sur x n’est pas la même droite que celle de x sur y.',
             ],
-            'program_part' => 'Partie 7 — Modèles de régression et économétrie',
+            'program_part' => 'Partie 7 : Modèles de régression et économétrie',
             'visualization' => 'linear-regression',
             'taxonomies' => ['domaine-regression', 'objectif-regression', 'etape-entrainer', 'etape-interpreter', 'outil-statsmodels', 'outil-r-base'],
             'variants' => [
@@ -157,7 +157,7 @@ R,
                 'Ajouter des variables jusqu’à maximiser le R² : il augmente toujours, utilisez le R² ajusté ou un critère comme l’AIC.',
                 'Comparer la taille des coefficients alors que les variables n’ont pas la même unité (chevaux contre milliers de livres).',
             ],
-            'program_part' => 'Partie 7 — Modèles de régression et économétrie',
+            'program_part' => 'Partie 7 : Modèles de régression et économétrie',
             'visualization' => 'linear-regression',
             'taxonomies' => ['domaine-regression', 'objectif-regression', 'etape-entrainer', 'etape-interpreter', 'outil-statsmodels', 'outil-r-base'],
             'variants' => [
@@ -285,7 +285,7 @@ R,
                 'Conclure que les hypothèses sont vérifiées parce qu’un test n’est pas significatif : un petit échantillon a peu de puissance.',
                 'Ignorer une hétéroscédasticité détectée : utilisez alors des erreurs standard robustes ou transformez la variable.',
             ],
-            'program_part' => 'Partie 7 — Modèles de régression et économétrie',
+            'program_part' => 'Partie 7 : Modèles de régression et économétrie',
             'visualization' => 'linear-regression',
             'taxonomies' => ['domaine-regression', 'objectif-regression', 'etape-evaluer', 'outil-statsmodels', 'outil-r-base'],
             'variants' => [
@@ -426,7 +426,7 @@ R,
                 'Croire qu’une forte corrélation entre une explicative et la variable à expliquer est de la multicolinéarité : seule la redondance entre explicatives compte.',
                 'Conclure qu’une variable « n’a pas d’effet » parce que sa p-value est grande alors que son VIF est élevé.',
             ],
-            'program_part' => 'Partie 7 — Modèles de régression et économétrie',
+            'program_part' => 'Partie 7 : Modèles de régression et économétrie',
             'visualization' => 'correlation',
             'taxonomies' => ['domaine-regression', 'objectif-regression', 'etape-evaluer', 'etape-interpreter', 'outil-statsmodels', 'outil-car'],
             'variants' => [
@@ -576,7 +576,7 @@ R,
                 'Choisir le modèle au plus grand R² : il favorise toujours le modèle le plus gros.',
                 'Évaluer le modèle final sur les données qui ont servi à le sélectionner, sans validation croisée ni jeu de test.',
             ],
-            'program_part' => 'Partie 7 — Modèles de régression et économétrie',
+            'program_part' => 'Partie 7 : Modèles de régression et économétrie',
             'visualization' => 'linear-regression',
             'taxonomies' => ['domaine-regression', 'objectif-regression', 'etape-evaluer', 'outil-statsmodels', 'outil-r-base'],
             'variants' => [
@@ -720,7 +720,7 @@ R,
                 'Choisir la pénalité sur le jeu de test final, au lieu d’une validation croisée sur l’entraînement.',
                 'Comparer des lambdas entre logiciels sans vérifier leur échelle : pour Ridge, alpha de scikit-learn vaut n × lambda de glmnet.',
             ],
-            'program_part' => 'Partie 7 — Modèles de régression et économétrie',
+            'program_part' => 'Partie 7 : Modèles de régression et économétrie',
             'visualization' => 'feature-importance',
             'taxonomies' => ['domaine-regression', 'objectif-regression', 'etape-entrainer', 'etape-evaluer', 'outil-scikit-learn', 'outil-glmnet'],
             'variants' => [
@@ -874,7 +874,7 @@ R,
                 'Confondre corrélation et causalité : ici les métiers n’ont pas été tirés au hasard entre laines, seules des associations sont mesurées.',
                 'Oublier l’offset lorsque les comptages portent sur des durées ou des populations de tailles différentes.',
             ],
-            'program_part' => 'Partie 7 — Modèles de régression et économétrie',
+            'program_part' => 'Partie 7 : Modèles de régression et économétrie',
             'visualization' => 'linear-regression',
             'taxonomies' => ['domaine-regression', 'objectif-regression', 'etape-entrainer', 'etape-interpreter', 'outil-statsmodels', 'outil-r-base', 'outil-mass'],
             'variants' => [

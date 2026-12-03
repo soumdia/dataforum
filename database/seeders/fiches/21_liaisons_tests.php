@@ -1,6 +1,6 @@
 <?php
 
-// Lot 21 — Statistique inférentielle et tests (2) : liaisons, tests multiples, tailles d’effet, intervalles de confiance.
+// Lot 21 : Statistique inférentielle et tests (2) : liaisons, tests multiples, tailles d’effet, intervalles de confiance.
 
 return [
     'taxonomies' => [],
@@ -30,7 +30,7 @@ return [
                 'Appliquer le test sur des pourcentages ou sur des données appariées.',
                 'Comparer l’odds ratio de Python et de R sans savoir que fisher_exact renvoie l’odds ratio empirique (8,10 ici) alors que fisher.test renvoie l’estimation conditionnelle (8,06).',
             ],
-            'program_part' => 'Partie 5 — Statistique descriptive, inférentielle et tests',
+            'program_part' => 'Partie 5 : Statistique descriptive, inférentielle et tests',
             'visualization' => 'contingency-table',
             'taxonomies' => ['domaine-statistique', 'objectif-liaison', 'etape-explorer', 'etape-interpreter', 'outil-scipy', 'outil-pandas', 'outil-r-base'],
             'variants' => [
@@ -185,7 +185,7 @@ R,
                 'Confondre une corrélation significative avec une corrélation forte : avec beaucoup d’observations, r = 0,1 peut être significatif.',
                 'Demander une p-valeur exacte de Spearman ou Kendall en présence d’ex aequo, ce que R refuse avec un avertissement.',
             ],
-            'program_part' => 'Partie 5 — Statistique descriptive, inférentielle et tests',
+            'program_part' => 'Partie 5 : Statistique descriptive, inférentielle et tests',
             'visualization' => 'correlation',
             'taxonomies' => ['domaine-statistique', 'objectif-liaison', 'etape-explorer', 'etape-interpreter', 'outil-scipy', 'outil-r-base'],
             'variants' => [
@@ -310,7 +310,7 @@ R,
                 'Confondre FWER et FDR : un FDR de 5 % accepte qu’environ 5 % des découvertes soient fausses, ce n’est pas la même garantie que Holm.',
                 'Utiliser Bonferroni par habitude alors que Holm offre la même garantie avec plus de puissance.',
             ],
-            'program_part' => 'Partie 5 — Statistique descriptive, inférentielle et tests',
+            'program_part' => 'Partie 5 : Statistique descriptive, inférentielle et tests',
             'visualization' => 'hypothesis-test',
             'taxonomies' => ['domaine-statistique', 'objectif-comparer-groupes', 'etape-interpreter', 'outil-statsmodels', 'outil-pandas', 'outil-r-base'],
             'variants' => [
@@ -438,7 +438,7 @@ R,
                 'Comparer un êta² partiel (plusieurs facteurs) à un êta² simple : ils ne mesurent pas la même chose.',
                 'Oublier de préciser le sens de la différence : le signe du d dépend de l’ordre des groupes.',
             ],
-            'program_part' => 'Partie 5 — Statistique descriptive, inférentielle et tests',
+            'program_part' => 'Partie 5 : Statistique descriptive, inférentielle et tests',
             'visualization' => 'distribution',
             'taxonomies' => ['domaine-statistique', 'objectif-comparer-groupes', 'etape-interpreter', 'outil-pingouin', 'outil-scipy', 'outil-r-base'],
             'variants' => [
@@ -589,7 +589,7 @@ R,
                 'Rééchantillonner des observations dépendantes comme si elles étaient indépendantes.',
                 'Attendre exactement les mêmes bornes bootstrap en Python et en R : seules les formules (Student) donnent des résultats identiques.',
             ],
-            'program_part' => 'Partie 5 — Statistique descriptive, inférentielle et tests',
+            'program_part' => 'Partie 5 : Statistique descriptive, inférentielle et tests',
             'visualization' => 'distribution',
             'taxonomies' => ['domaine-statistique', 'objectif-decrire', 'etape-interpreter', 'outil-scipy', 'outil-r-base'],
             'variants' => [

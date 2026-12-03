@@ -65,7 +65,7 @@ class FicheResource extends Resource
                     ->label('À la une')
                     ->boolean()
                     ->getStateUsing(fn (Fiche $record): bool => $record->featured_at !== null),
-                TextColumn::make('reviewed_at')->label('Vérifiée le')->date('d/m/Y')->sortable()->placeholder('—'),
+                TextColumn::make('reviewed_at')->label('Vérifiée le')->date('d/m/Y')->sortable()->placeholder('Non vérifiée'),
             ])
             ->filters([
                 SelectFilter::make('status')->label('Statut')->options(['brouillon' => 'Brouillon', 'publie' => 'Publiée']),
